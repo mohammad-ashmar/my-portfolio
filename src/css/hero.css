@@ -1,0 +1,162 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 4.25rem var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
+  background: var(--lime);
+  overflow: clip;
+}
+.hero__stage {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+.hero__title {
+  padding-top: 0.12em;
+  font-size: clamp(3rem, 15.4vw, 7.5rem);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+}
+/* Clips only left and right, so Arabic dots and vowel marks stay whole. */
+.ln {
+  display: block;
+  clip-path: inset(-0.4em -0.08em);
+}
+.ln__in {
+  display: inline-block;
+  white-space: nowrap;
+}
+.hero[lang='ar'] .hero__title {
+  letter-spacing: 0;
+}
+/* Dots and vowel marks need air: smaller type on taller lines, same block height. */
+.hero[lang='ar'] .ln {
+  font-size: 0.82em;
+  line-height: 1.18;
+}
+.intro .ln__in {
+  visibility: hidden;
+}
+
+/* He sits on the axis line. */
+.hero__portrait {
+  align-self: end;
+  justify-self: end;
+  width: min(46vw, 21rem);
+  margin-inline-end: 5.25rem;
+  margin-bottom: -1.375rem;
+}
+.hero__portrait img {
+  max-height: 46svh;
+  object-fit: contain;
+  object-position: 100% 100%;
+}
+.hero[dir='rtl'] .hero__portrait img {
+  object-position: 0 100%;
+}
+
+.axis--hero {
+  --knob: 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero__foot {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 0.75rem;
+}
+.hero__intro {
+  max-width: 36rem;
+  line-height: 1.5;
+}
+.hero[lang='ar'] .hero__intro {
+  line-height: 1.75;
+}
+.hero__cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+.hero__cta .btn {
+  padding-inline: 0.75rem;
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    padding-top: 4.75rem;
+    padding-bottom: clamp(1.5rem, 4svh, 3rem);
+  }
+  .hero__stage {
+    grid-template: 1fr / 1fr;
+  }
+  .hero__title,
+  .hero__portrait {
+    grid-area: 1 / 1;
+  }
+  .hero__title {
+    align-self: center;
+    padding-top: 0;
+    font-size: min(10.5vw, 20svh, 15rem);
+  }
+  .hero__portrait {
+    width: auto;
+    margin-inline-end: 6rem;
+  }
+  .hero__portrait img {
+    width: auto;
+    height: min(60svh, 36vw);
+    max-height: none;
+  }
+  .hero__foot {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 2rem 4rem;
+    padding-top: 1.25rem;
+  }
+  .hero__intro {
+    font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+    max-width: 40em;
+  }
+  .hero__cta {
+    display: flex;
+  }
+  .hero__cta .btn {
+    padding-inline: 1.75rem;
+  }
+}
+/* Upright tablets have the height for the stacked phone composition. */
+@media (min-width: 48rem) and (orientation: portrait) {
+  .hero__stage {
+    grid-template: auto 1fr / 1fr;
+  }
+  .hero__title,
+  .hero__portrait {
+    grid-area: auto;
+  }
+  .hero__title {
+    padding-top: 2rem;
+    font-size: 15.4vw;
+  }
+  .hero__portrait img {
+    height: min(33svh, 60vw);
+  }
+  .hero__foot {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+}
+/* Phones on their side */
+@media (max-height: 30rem) and (orientation: landscape) {
+  .hero__stage {
+    min-height: 17rem;
+  }
+}
+/* Without JavaScript there is no switch, but he still needs his line. */
+html:not(.js) .hero__portrait {
+  margin-bottom: 0;
+}
+html:not(.js) .hero__foot {
+  border-top: 2px solid;
+}

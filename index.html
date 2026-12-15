@@ -1,1019 +1,369 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-
-    <meta
-        name="viewport"
-        content="width=device-width, initial-scale=1.0"
-    >
-
-    <meta
-        name="description"
-        content="Mohammad's portfolio — a Computer Science student and aspiring Full-Stack Developer."
-    >
-
-    <meta name="theme-color" content="#5dade2">
-
-    <title>&lt;Mohammad.A/&gt; | Full-Stack Developer</title>
-
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-       rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
-    >
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/base.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/sections.css">
-    <link rel="stylesheet" href="css/responsive.css">
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mohammad Ashmar | Web developer in Lebanon, founder of M.ASH</title>
+  <meta name="description" content="Mohammad Ashmar designs and builds fast, distinctive websites for restaurants, cafés and clinics, in English, Arabic and French. See five live projects.">
+  <meta name="theme-color" content="#BEF84A">
+  <meta name="author" content="Mohammad Ashmar">
+  <!--canonical-->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mohammad Ashmar">
+  <meta property="og:title" content="Mohammad Ashmar | Websites that read both ways">
+  <meta property="og:description" content="Web developer in South Lebanon and founder of M.ASH. Websites for restaurants, cafés and clinics, in English, Arabic and French.">
+  <meta property="og:image" content="%ORIGIN%/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Websites that read both ways. Mohammad Ashmar, web developer.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/src/fonts/kufam-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/src/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Motion and language switching are enhancements: without them the page is complete.
+    (function (d) {
+      d.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        d.classList.add('intro');
+        // Never leave the headline hidden if the main script fails to arrive.
+        setTimeout(function () { d.classList.remove('intro'); }, 4000);
+      }
+    })(document.documentElement);
+  </script>
+  <link rel="stylesheet" href="/src/css/main.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mohammad Ashmar",
+    "jobTitle": "Web Developer",
+    "description": "Founder and web developer at M.ASH, building websites for restaurants, cafés and clinics.",
+    "address": { "@type": "PostalAddress", "addressCountry": "LB" },
+    "worksFor": { "@type": "Organization", "name": "M.ASH", "url": "https://mash-dev.mashdevs.workers.dev/" },
+    "sameAs": ["https://github.com/mohammad-ashmar", "https://www.instagram.com/mash_.dev/"]
+  }
+  </script>
 </head>
-
 <body>
+  <a class="skip" href="#main">Skip to content</a>
 
-    <!-- ==============================
-         Loading Screen
-    =============================== -->
-    <div id="loading-screen" aria-label="Loading">
-        <div class="loading-brand">
-            <span>&lt;</span> Mohammad.A <span>/&gt;</span>
+  <header class="top" data-top>
+    <a class="top__name" href="#home" translate="no">Mohammad Ashmar</a>
+    <nav class="top__nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="top__menu" type="button" aria-haspopup="dialog" data-menu-open>Menu</button>
+  </header>
+
+  <dialog class="menu" aria-label="Menu" data-menu>
+    <button class="menu__close" type="button" data-menu-close>Close</button>
+    <nav class="menu__nav" aria-label="Mobile">
+      <a href="#work"><span>Work</span></a>
+      <a href="#about"><span>About</span></a>
+      <a href="#services"><span>Services</span></a>
+      <a href="#contact"><span>Contact</span></a>
+    </nav>
+    <!--email--><p class="menu__foot"><a href="mailto:%EMAIL%">%EMAIL%</a></p><!--/email-->
+  </dialog>
+
+  <main id="main" tabindex="-1">
+
+    <section class="hero" id="home" aria-labelledby="hero-title" data-hero>
+      <div class="hero__stage">
+        <h1 class="hero__title" id="hero-title">
+          <span class="ln"><span class="ln__in" data-ar="مواقع">Websites</span></span>
+          <span class="ln"><span class="ln__in" data-ar="تُقرأ في">that read</span></span>
+          <span class="ln"><span class="ln__in" data-ar="الاتجاهين.">both ways.</span></span>
+        </h1>
+        <div class="hero__portrait" data-portrait>
+          <pic name="portrait" alt="Mohammad Ashmar in a padded two-tone jacket, looking at the camera" sizes="(min-width: 960px) 38vw, 62vw" eager></pic>
         </div>
+      </div>
 
-        <div class="loading-dots" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
+      <div class="axis axis--hero" role="group" aria-label="Introduction language" dir="ltr" data-axis>
+        <button type="button" aria-pressed="true" data-lang="en">English</button>
+        <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
+        <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
+      </div>
+
+      <div class="hero__foot">
+        <p class="hero__intro" data-swap data-ar="أنا محمد، مطوّر ويب من جنوب لبنان ومؤسّس M.ASH. أصمّم وأبني مواقع للمطاعم والمقاهي والعيادات، بالعربية والإنكليزية والفرنسية.">I’m Mohammad Ashmar, a web developer from South Lebanon and the founder of M.ASH. I design and build websites for restaurants, cafés and clinics, in English, Arabic and French.</p>
+        <div class="hero__cta">
+          <a class="btn btn--solid" href="#contact"><span data-swap data-ar="ابدأ مشروعك">Start a project</span></a>
+          <a class="btn" href="#work"><span data-swap data-ar="شاهد أعمالي">See the work</span></a>
         </div>
-    </div>
-
-
-    <!-- ==============================
-         Header
-    =============================== -->
-    <header class="site-header" id="site-header">
-
-        <nav class="navbar container" aria-label="Main navigation">
-
-            <a href="#home" class="brand">
-                <span>&lt;</span>Mohammad.A<span>/&gt;</span>
-            </a>
-
-            <button
-                class="menu-toggle"
-                type="button"
-                aria-label="Open navigation menu"
-                aria-expanded="false"
-                aria-controls="main-menu"
-            >
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-
-            <div class="nav-menu" id="main-menu">
-
-                <a href="#home" class="nav-link active">
-                    Home
-                </a>
-
-                <a href="#about" class="nav-link">
-                    About
-                </a>
-
-                <a href="#skills" class="nav-link">
-                    Skills
-                </a>
-
-                <a href="#services" class="nav-link">
-                    Services
-                </a>
-
-                <a href="#projects" class="nav-link">
-                    Projects
-                </a>
-
-                <a href="#contact" class="nav-link">
-                    Contact
-                </a>
-
-            </div>
-
-        </nav>
-
-    </header>
-
-
-    <!-- ==============================
-         Main
-    =============================== -->
-    <main>
-
-        <!-- ==========================
-             Hero
-        =========================== -->
-        <section id="home" class="hero section">
-
-            <div class="container hero-container">
-
-                <div class="hero-content">
-
-                    <span class="hero-label">
-                        Full-Stack Developer
-                    </span>
-
-                    <h1 class="hero-title">
-                        Hi, I'm
-                        <span>Mohammad</span>
-                    </h1>
-
-                    <p class="hero-description">
-                        Highly motivated Full-stack developer based in Janoub,
-                        Lebanon. I build real-world projects such as web apps
-                        using modern and clean architecture, turning ideas
-                        into well-crafted products.
-                    </p>
-
-                    <div class="hero-buttons">
-
-                        <a
-                            href="#projects"
-                            class="btn btn-primary"
-                        >
-                            View My Work
-                        </a>
-
-                        <a
-                            href="#contact"
-                            class="btn btn-secondary"
-                        >
-                            Contact Me
-                        </a>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Static coding visual -->
-                <div class="hero-visual" aria-hidden="true">
-
-                    <div class="code-window">
-
-                        <div class="code-window-header">
-                            <span></span>
-                            <span></span>
-                            <span></span>
-                        </div>
-
-                        <div class="code-content">
-
-                            <p>
-                                <span class="code-purple">const</span>
-                                developer
-                                <span class="code-blue">=</span>
-                            </p>
-
-                            <p class="code-indent">
-                                {
-                            </p>
-
-                            <p class="code-indent-2">
-                                name:
-                                <span class="code-green">
-                                    "Mohammad"
-                                </span>,
-                            </p>
-
-                            <p class="code-indent-2">
-                                role:
-                                <span class="code-green">
-                                    "Full-Stack Developer"
-                                </span>,
-                            </p>
-
-                            <p class="code-indent-2">
-                                passion:
-                                <span class="code-green">
-                                    "Building"
-                                </span>
-                            </p>
-
-                            <p class="code-indent">
-                                };
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==========================
-             About
-        =========================== -->
-        <section id="about" class="about section">
-
-            <div class="container">
-
-                <div class="section-header reveal">
-
-                    <span class="section-label">
-                        About Me
-                    </span>
-
-                    <h2 class="section-title">
-                        Turning Ideas Into Products
-                    </h2>
-
-                    <p class="section-description">
-                        I enjoy learning, building, and solving real-world
-                        problems through software.
-                    </p>
-
-                </div>
-
-
-                <div class="about-content">
-
-                    <div class="about-photo reveal">
-
-                        <!-- Replace this image with your actual photo -->
-                        <img
-                            src="assets/images/profile.jpg"
-                            alt="Mohammad profile photo"
-                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                        >
-
-                        <div class="image-placeholder">
-                            <span>&lt;M.A/&gt;</span>
-                        </div>
-
-                    </div>
-
-
-                    <div class="about-text reveal">
-
-                        <h3>
-                            Building With Purpose
-                        </h3>
-
-                        <p>
-                            I'm a Computer Science student and aspiring
-                            Full-Stack Developer who enjoys transforming ideas
-                            into useful and well-structured digital products.
-                        </p>
-
-                        <p>
-                            My focus is on improving my skills as a developer, understanding
-                            how systems work, and continuously improving my
-                            development skills through real projects.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Statistics -->
-                <div class="stats-grid reveal">
-
-                    <div class="stat-card">
-
-                        <strong
-                            class="stat-number"
-                            data-stat="projects"
-                        >
-                            0
-                        </strong>
-
-                        <span>
-                            Projects
-                        </span>
-
-                    </div>
-
-
-                    <div class="stat-card">
-
-                        <strong
-                            class="stat-number"
-                            data-stat="technologies"
-                        >
-                            11
-                        </strong>
-
-                        <span>
-                            Technologies
-                        </span>
-
-                    </div>
-
-
-                    <div class="stat-card">
-
-                        <strong
-                            class="stat-number"
-                            data-stat="categories"
-                        >
-                            0
-                        </strong>
-
-                        <span>
-                            Categories
-                        </span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-     
-       <section class="skills section" id="skills">
-         <div class="container">
-            <div class="section-heading reveal">
-                <span class="section-label">Skills</span>
-                <h2>Development Expertise I <span>work with</span></h2>
-            </div>
-
-
-            <div class="skills-grid">
-
-                <div class="skill-card reveal">
-                    <i class="devicon-html5-plain colored"></i>
-                    <span>HTML</span>
-                </div>
-
-
-                <div class="skill-card reveal">
-                    <i class="devicon-css3-plain colored"></i>
-                    <span>CSS</span>
-                </div>
-
-
-                <div class="skill-card reveal">
-                    <i class="devicon-javascript-plain colored"></i>
-                    <span>JavaScript</span>
-                </div>
-
-
-                <div class="skill-card reveal">
-                    <i class="devicon-nodejs-plain colored"></i>
-                    <span>Node.js</span>
-                </div>
-
-
-                <div class="skill-card reveal">
-                    <i class="devicon-express-original colored"></i>
-                    <span>Express.js</span>
-                </div>
-
-                <div class="skill-card reveal">
-                    <i class="devicon-mysql-plain colored"></i>
-                    <span>MySQL</span>
-                </div>
-
-                <div class="skill-card reveal">
-                   <i class="devicon-mongodb-plain colored"></i>
-                   <span>MongoDB</span>
-                </div>
-
-                <div class="skill-card reveal">
-                    <i class="devicon-prisma-plain colored"></i>
-                    <span>Prisma</span>
-                </div>
-
-
-                <div class="skill-card reveal">
-                    <i class="devicon-react-original colored"></i>
-                    <span>React</span>
-                </div>
-
-
-                <div class="skill-card reveal">
-                    <i class="devicon-typescript-plain colored"></i>
-                    <span>TypeScript</span>
-                </div>
-
-
-
-                <div class="skill-card reveal">
-                    <i class="devicon-git-plain colored"></i>
-                    <span>Git</span>
-                </div>
-
-
-                <div class="skill-card reveal">
-                    <i class="devicon-github-original colored"></i>
-                    <span>GitHub</span>
-                </div>
-
-            </div>
-         </div>
-       </section>
-
-
-        <!-- ==========================
-             Services
-        =========================== -->
-        <section id="services" class="services section">
-
-            <div class="container">
-
-                <div class="section-header reveal">
-
-                    <span class="section-label">
-                        Services
-                    </span>
-
-                    <h2 class="section-title">
-                        What I Can Build
-                    </h2>
-
-                    <p class="section-description">
-                        Development services focused on practical,
-                        maintainable, and modern web solutions.
-                    </p>
-
-                </div>
-
-
-                <div class="services-grid">
-
-                    <article
-                        class="service-card reveal"
-                        data-service="website"
-                    >
-
-                        <div class="service-icon">
-                            &lt;/&gt;
-                        </div>
-
-                        <h3>
-                            Website Development
-                        </h3>
-
-                        <p>
-                            Modern responsive websites designed around
-                            clear structure and user experience.
-                        </p>
-
-                        <span class="service-link">
-                            Learn More →
-                        </span>
-
-                    </article>
-
-
-                    <article
-                        class="service-card reveal"
-                        data-service="frontend"
-                    >
-
-                        <div class="service-icon">
-                            UI
-                        </div>
-
-                        <h3>
-                            Frontend Development
-                        </h3>
-
-                        <p>
-                            Responsive and interactive interfaces using
-                            modern frontend technologies.
-                        </p>
-
-                        <span class="service-link">
-                            Learn More →
-                        </span>
-
-                    </article>
-
-
-                    <article
-                        class="service-card reveal"
-                        data-service="backend"
-                    >
-
-                        <div class="service-icon">
-                            API
-                        </div>
-
-                        <h3>
-                            Backend Development
-                        </h3>
-
-                        <p>
-                            Structured backend systems and APIs built for
-                            real-world applications.
-                        </p>
-
-                        <span class="service-link">
-                            Learn More →
-                        </span>
-
-                    </article>
-
-
-                    <article
-                        class="service-card reveal"
-                        data-service="fullstack"
-                    >
-
-                        <div class="service-icon">
-                            FS
-                        </div>
-
-                        <h3>
-                            Full-Stack Development
-                        </h3>
-
-                        <p>
-                            Complete web applications connecting frontend,
-                            backend, and database layers.
-                        </p>
-
-                        <span class="service-link">
-                            Learn More →
-                        </span>
-
-                    </article>
-
-
-                    <article
-                        class="service-card reveal"
-                        data-service="database"
-                    >
-
-                        <div class="service-icon">
-                            DB
-                        </div>
-
-                        <h3>
-                            Database Development
-                        </h3>
-
-                        <p>
-                            Structured databases designed around application
-                            requirements and data relationships.
-                        </p>
-
-                        <span class="service-link">
-                            Learn More →
-                        </span>
-
-                    </article>
-
-
-                    <article
-                        class="service-card reveal"
-                        data-service="ui"
-                    >
-
-                        <div class="service-icon">
-                            UX
-                        </div>
-
-                        <h3>
-                            UI Implementation
-                        </h3>
-
-                        <p>
-                            Turning UI designs into clean, responsive,
-                            production-ready interfaces.
-                        </p>
-
-                        <span class="service-link">
-                            Learn More →
-                        </span>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==========================
-             Projects
-        =========================== -->
-        <section id="projects" class="projects section">
-
-            <div class="container">
-
-                <div class="section-header reveal">
-
-                    <span class="section-label">
-                        Projects
-                    </span>
-
-                    <h2 class="section-title">
-                        Things I've Built
-                    </h2>
-
-                    <p class="section-description">
-                        Real projects that demonstrate my development
-                        skills and learning journey.
-                    </p>
-
-                </div>
-
-
-                <!-- Project Filters -->
-                <div
-                    class="project-filters reveal"
-                    role="tablist"
-                    aria-label="Project categories"
-                >
-
-                    <button
-                        class="filter-btn active"
-                        type="button"
-                        data-filter="all"
-                    >
-                        All
-                    </button>
-
-                    <button
-                        class="filter-btn"
-                        type="button"
-                        data-filter="websites"
-                    >
-                        Websites
-                    </button>
-
-                    <button
-                        class="filter-btn"
-                        type="button"
-                        data-filter="fullstack"
-                    >
-                        Full-Stack Applications
-                    </button>
-
-                    <button
-                        class="filter-btn"
-                        type="button"
-                        data-filter="personal"
-                    >
-                        Personal Projects
-                    </button>
-
-                </div>
-
-
-                <!-- Projects -->
-                <div class="projects-grid" id="projects-grid">
-
-                    <div class="premium-project" data-category="websites">
-                        <div class="project-preview">
-                            <img 
-                                src="assets/images/3nd.karim.jpg.jpeg"
-                                alt="3nd.karim website">
-                        </div>
-
-                        <div class="premium-project-content">
-                            <div class="project-heading">
-                                <div>
-                                    <span class="project-number">01/ Featured Project</span>
-                                    <h3>3nd.karim<span>.</span></h3>
-                                </div>
-
-                                <span class="project-type">Restaurant Website</span>
-                                
-                            </div>
-
-                            <p class="project-description">
-                                A responsive website for a Lebanese restaurant,
-                                featuring a bilingual interface, digital menu,
-                                shopping cart, and WhatsApp ordering system.
-                            </p>
-
-                            <div class="project-bottom">
-                                <div class="project-technologies">
-                                    <span>HTML</span>
-                                    <span>CSS</span>
-                                    <span>JavaScript</span>
-                                </div>
-
-                                <div class="project-actions">
-                                    <a 
-                                        href="https://3ndkarim-lb.netlify.app/"
-                                        target="_blank"
-                                        class="project-action-primary"
-                                    >
-                                        live preview<span>↗</span>
-                                    </a>    
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="projects-empty" id="projects-empty">
-                        <span>Projects coming soon.</span>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-        <!-- ==========================
-             Contact
-        =========================== -->
-        <section id="contact" class="contact section">
-
-            <div class="container">
-
-                <div class="section-header reveal">
-
-                    <span class="section-label">
-                        Contact
-                    </span>
-
-                    <h2 class="section-title">
-                        Let's Build Something
-                    </h2>
-
-                    <p class="section-description">
-                        Have an idea or project in mind? Get in touch.
-                    </p>
-
-                </div>
-
-
-                <div class="contact-content">
-
-                    <div class="contact-info reveal">
-
-                        <div class="contact-item">
-
-                            <span class="contact-item-label">
-                                Email
-                            </span>
-
-                            <!-- Replace with your actual email -->
-                            <a
-                                href="mailto:mohammadashmar238@gmail.com"
-                                class="contact-link"
-                            >
-                                mohammadashmar238@gmail.com
-                            </a>
-
-                        </div>
-
-
-                        <div class="contact-item">
-
-                            <span class="contact-item-label">
-                                GitHub
-                            </span>
-
-                            <!-- Replace with your actual GitHub -->
-                            <a
-                                href="https://github.com/mohammad-ashmar"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="contact-link"
-                            >
-                                GitHub
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <form
-                        id="contact-form"
-                        class="contact-form reveal"
-                        novalidate
-                    >
-
-                        <!-- Honeypot -->
-                        <div class="honeypot" aria-hidden="true">
-                            <label for="website">
-                                Website
-                            </label>
-
-                            <input
-                                type="text"
-                                id="website"
-                                name="website"
-                                tabindex="-1"
-                                autocomplete="off"
-                            >
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="name">
-                                Name
-                            </label>
-
-                            <input
-                                type="text"
-                                id="name"
-                                name="name"
-                                autocomplete="name"
-                                required
-                            >
-
-                            <small
-                                class="form-error"
-                                data-error-for="name"
-                            ></small>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="email">
-                                Email
-                            </label>
-
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                autocomplete="email"
-                                required
-                            >
-
-                            <small
-                                class="form-error"
-                                data-error-for="email"
-                            ></small>
-
-                        </div>
-
-
-                        <div class="form-group">
-
-                            <label for="message">
-                                Message
-                            </label>
-
-                            <textarea
-                                id="message"
-                                name="message"
-                                rows="6"
-                                required
-                            ></textarea>
-
-                            <small
-                                class="form-error"
-                                data-error-for="message"
-                            ></small>
-
-                        </div>
-
-
-                        <button
-                            type="submit"
-                            class="btn btn-primary contact-submit"
-                        >
-                            Send
-                        </button>
-
-
-                        <div
-                            id="form-status"
-                            class="form-status"
-                            role="status"
-                            aria-live="polite"
-                        ></div>
-
-                    </form>
-
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
-
-    <!-- ==============================
-         Footer
-    =============================== -->
-    <footer class="site-footer">
-
-        <div class="container footer-content">
-
-            <a href="#home" class="footer-brand">
-                <span>&lt;</span> Mohammad.A <span>/&gt;</span>
-            </a>
-
-
-            <nav class="footer-nav" aria-label="Footer navigation">
-
-                <a href="#home">Home</a>
-                <a href="#about">About</a>
-                <a href="#skills">Skills</a>
-                <a href="#services">Services</a>
-                <a href="#projects">Projects</a>
-                <a href="#contact">Contact</a>
-
-            </nav>
-
-
-            <div class="footer-links">
-
-                <!-- Replace with actual GitHub -->
-                <a
-                    href="https://github.com/mohammad-ashmar"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    GitHub
-                </a>
-
-                <!-- Replace with actual email -->
-                <a href="mailto:mohammadashmar238@gmail.com">
-                    Email
-                </a>
-
-            </div>
-
-
-            <p class="copyright">
-                © 2026 &lt;Mohammad.A/&gt;. All rights reserved.
-            </p>
-
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="work-title">
+      <div class="work__intro">
+        <h2 id="work-title" class="work__title">
+          <span data-drift="-1">Five businesses,</span>
+          <span data-drift="1">five different voices.</span>
+        </h2>
+        <p>All five sites are live. Switch the language on a preview to see the whole layout turn around.</p>
+      </div>
+
+      <article class="sheet sheet--smashed" data-sheet="ltr" aria-labelledby="p-smashed">
+        <div class="sheet__head">
+          <h3 id="p-smashed" class="sheet__name" translate="no"><span>Dr. Smashed</span></h3>
+          <div class="sheet__copy">
+            <p class="sheet__kind">Restaurant website, Lebanon</p>
+            <p>A burger brand that writes prescriptions. The “Doctor’s Orders” idea, <span lang="ar" dir="rtl">ممنوع تجوع</span>, runs through heavy headlines, close-up food and one loud orange. Customers browse the full menu, find a branch and build an order list to send.</p>
+            <p class="sheet__tech">Built with Astro and TypeScript.</p>
+          </div>
         </div>
-
-    </footer>
-
-
-    <!-- ==============================
-         Shared Modal
-    =============================== -->
-    <div
-        class="modal-overlay"
-        id="modal-overlay"
-        aria-hidden="true"
-    >
-
-        <div
-            class="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="modal-title"
-        >
-
-            <button
-                class="modal-close"
-                id="modal-close"
-                type="button"
-                aria-label="Close modal"
-            >
-                ×
-            </button>
-
-            <div id="modal-content"></div>
-
+        <div class="sheet__media" data-media>
+          <figure class="shot shot--wide" data-shot>
+            <div class="shot__view" data-view="en"><pic name="smashed-d-en" alt="Dr. Smashed home page in English: “Hunger is forbidden” in heavy white and orange type over a dripping cheeseburger" sizes="(min-width: 960px) 75vw, 112vw"></pic></div>
+            <template><div class="shot__view" data-view="ar"><pic name="smashed-d-ar" alt="Dr. Smashed home page in Arabic, mirrored right to left with the burger on the left" sizes="(min-width: 960px) 75vw, 112vw"></pic></div></template>
+          </figure>
+          <figure class="shot shot--phone" data-shot data-depth="-60">
+            <div class="shot__view" data-view="en"><pic name="smashed-m-en" alt="Dr. Smashed on a phone in English" sizes="(min-width: 960px) 20vw, 42vw"></pic></div>
+            <template><div class="shot__view" data-view="ar"><pic name="smashed-m-ar" alt="Dr. Smashed on a phone in Arabic" sizes="(min-width: 960px) 20vw, 42vw"></pic></div></template>
+          </figure>
+          <a class="sheet__cover" href="https://dr-smashed.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover></a>
         </div>
+        <div class="sheet__foot">
+          <div class="axis" role="group" aria-label="Dr. Smashed preview language" dir="ltr" data-axis>
+            <button type="button" aria-pressed="true" data-lang="en">English</button>
+            <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
+            <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
+          </div>
+          <a class="btn btn--accent" href="https://dr-smashed.pages.dev/" target="_blank" rel="noopener"><span>Visit Dr. Smashed</span><span class="sr"> (opens in a new tab)</span></a>
+        </div>
+      </article>
 
-    </div>
+      <article class="sheet sheet--khal" data-sheet="rtl" aria-labelledby="p-khal">
+        <div class="sheet__head">
+          <h3 id="p-khal" class="sheet__name" translate="no"><span>AL KHAL</span></h3>
+          <div class="sheet__copy">
+            <p class="sheet__kind">Café website</p>
+            <p>Arabic comes first here. <span lang="ar" dir="rtl">ركن المزاج</span>, the mood corner, opens on gold calligraphy under a pointed arch, and the same gold and brown carry the whole page. The menu holds 70 items in 11 categories, in both languages.</p>
+            <p class="sheet__tech">Built with Astro and TypeScript.</p>
+          </div>
+        </div>
+        <div class="sheet__media" data-media>
+          <figure class="shot shot--wide" data-shot>
+            <div class="shot__view" data-view="ar"><pic name="khal-d-ar" alt="AL KHAL home page in Arabic: large calligraphy reading ركن المزاج beside a brown arch with the gold logo" sizes="(min-width: 960px) 60vw, 112vw"></pic></div>
+            <template><div class="shot__view" data-view="en"><pic name="khal-d-en" alt="AL KHAL home page in English, with the arch moved to the right" sizes="(min-width: 960px) 60vw, 112vw"></pic></div></template>
+          </figure>
+          <figure class="shot shot--phone" data-shot data-depth="-60">
+            <div class="shot__view" data-view="ar"><pic name="khal-m-ar" alt="AL KHAL on a phone in Arabic" sizes="(min-width: 960px) 18vw, 42vw"></pic></div>
+            <template><div class="shot__view" data-view="en"><pic name="khal-m-en" alt="AL KHAL on a phone in English" sizes="(min-width: 960px) 18vw, 42vw"></pic></div></template>
+          </figure>
+          <a class="sheet__cover" href="https://al-khal-cafe.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover></a>
+        </div>
+        <div class="sheet__foot">
+          <div class="axis" role="group" aria-label="AL KHAL preview language" dir="ltr" data-axis data-at="ar">
+            <button type="button" aria-pressed="false" data-lang="en">English</button>
+            <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
+            <button type="button" aria-pressed="true" data-lang="ar" lang="ar">العربية</button>
+          </div>
+          <a class="btn btn--accent" href="https://al-khal-cafe.pages.dev/" target="_blank" rel="noopener"><span>Visit AL KHAL</span><span class="sr"> (opens in a new tab)</span></a>
+        </div>
+      </article>
 
+      <article class="sheet sheet--derma" data-sheet="ltr" aria-labelledby="p-derma">
+        <div class="sheet__head">
+          <h3 id="p-derma" class="sheet__name" translate="no"><span>DERMA</span> <span>Beauty</span></h3>
+          <div class="sheet__copy">
+            <p class="sheet__kind">Aesthetic clinic website, Pointe-Noire</p>
+            <p>Three languages, one calm voice. <span lang="fr">Esthétique &amp; Cosmétique</span> is set in English, French and fully mirrored Arabic, with treatments, offers and appointment requests through WhatsApp.</p>
+            <p class="sheet__tech">Built with React, TypeScript and GSAP.</p>
+          </div>
+          <a class="btn btn--accent" href="https://dermabeauty.pages.dev/" target="_blank" rel="noopener"><span>Visit DERMA Beauty</span><span class="sr"> (opens in a new tab)</span></a>
+        </div>
+        <section class="sheet__media trio" data-media aria-label="DERMA Beauty in three languages" tabindex="0">
+          <figure class="shot" data-depth="-30"><pic name="derma-m-en" alt="DERMA Beauty on a phone in English: “Considered care for skin that still looks like yours.”" sizes="(min-width: 960px) 20vw, 62vw"></pic><figcaption>English</figcaption></figure>
+          <figure class="shot" data-depth="-110"><pic name="derma-m-fr" alt="DERMA Beauty on a phone in French" sizes="(min-width: 960px) 20vw, 62vw"></pic><figcaption lang="fr">Français</figcaption></figure>
+          <figure class="shot" data-depth="-60"><pic name="derma-m-ar" alt="DERMA Beauty on a phone in Arabic, aligned right to left" sizes="(min-width: 960px) 20vw, 62vw"></pic><figcaption lang="ar">العربية</figcaption></figure>
+        </section>
+      </article>
 
-    <!-- Back To Top -->
-    <button
-        id="back-to-top"
-        type="button"
-        aria-label="Back to top"
-    >
-        ↑
-    </button>
+      <div class="pair" data-sheet="rtl">
+        <article class="sheet sheet--qahwa" aria-labelledby="p-qahwa">
+          <div class="sheet__head">
+            <h3 id="p-qahwa" class="sheet__name" translate="no"><span>QAHWA</span></h3>
+            <div class="sheet__copy">
+              <p class="sheet__kind">Coffee shop website, Nabatieh</p>
+              <p>Laid out like a slow magazine morning: warm cream, generous photographs and signature drinks given room of their own. The menu opens by category, ten in all, next to a gallery and the shop’s Instagram.</p>
+              <p class="sheet__tech">Built with React, TypeScript, Tailwind CSS and Motion.</p>
+            </div>
+          </div>
+          <div class="sheet__media" data-media>
+            <figure class="shot shot--wide" data-shot>
+              <div class="shot__view" data-view="en"><pic name="qahwa-d-en" alt="QAHWA home page in English: “More than coffee. A moment to yourself.” beside a latte seen from above" sizes="(min-width: 960px) 50vw, 112vw"></pic></div>
+              <template><div class="shot__view" data-view="ar"><pic name="qahwa-d-ar" alt="QAHWA home page in Arabic, with the latte photograph moved to the left" sizes="(min-width: 960px) 50vw, 112vw"></pic></div></template>
+            </figure>
+            <figure class="shot shot--phone" data-depth="-50">
+              <pic name="qahwamenu-m-en" alt="QAHWA menu on a phone, open on the coffee category" sizes="(min-width: 960px) 15vw, 42vw"></pic>
+            </figure>
+            <a class="sheet__cover" href="https://qahwa-website.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover></a>
+          </div>
+          <div class="sheet__foot">
+            <div class="axis" role="group" aria-label="QAHWA preview language" dir="ltr" data-axis>
+              <button type="button" aria-pressed="true" data-lang="en">English</button>
+              <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
+              <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
+            </div>
+            <a class="btn btn--accent" href="https://qahwa-website.pages.dev/" target="_blank" rel="noopener"><span>Visit QAHWA</span><span class="sr"> (opens in a new tab)</span></a>
+          </div>
+        </article>
 
+        <article class="sheet sheet--karim" aria-labelledby="p-karim">
+          <div class="sheet__head">
+            <h3 id="p-karim" class="sheet__name" translate="no"><span>3nd.karim</span></h3>
+            <div class="sheet__copy">
+              <p class="sheet__kind">Lebanese restaurant website</p>
+              <p>A menu you can order from. Pick a sandwich, add it to the cart and send the whole order over WhatsApp, in Arabic or English.</p>
+              <p class="sheet__tech">Built with HTML, CSS and JavaScript.</p>
+            </div>
+          </div>
+          <div class="sheet__media duo" data-media>
+            <figure class="shot shot--phone" data-shot data-depth="-30">
+              <div class="shot__view" data-view="en"><pic name="karim-m-en" alt="3nd.karim on a phone: “Welcome to 3nd Karim” with language and cart buttons" sizes="(min-width: 960px) 18vw, 46vw"></pic></div>
+              <template><div class="shot__view" data-view="ar"><pic name="karim-m-ar" alt="3nd.karim on a phone in Arabic" sizes="(min-width: 960px) 18vw, 46vw"></pic></div></template>
+            </figure>
+            <figure class="shot shot--phone" data-depth="-80">
+              <pic name="karimmenu-m-en" alt="3nd.karim menu on a phone, with prices and add-to-cart buttons" sizes="(min-width: 960px) 18vw, 46vw"></pic>
+            </figure>
+            <a class="sheet__cover" href="https://3nd-karim.mashdevs.workers.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover></a>
+          </div>
+          <div class="sheet__foot">
+            <div class="axis" role="group" aria-label="3nd.karim preview language" dir="ltr" data-axis>
+              <button type="button" aria-pressed="true" data-lang="en">English</button>
+              <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
+              <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
+            </div>
+            <a class="btn btn--accent" href="https://3nd-karim.mashdevs.workers.dev/" target="_blank" rel="noopener"><span>Visit 3nd.karim</span><span class="sr"> (opens in a new tab)</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
 
-    <!-- JavaScript -->
-    <script type="module" src="js/main.js"></script>
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="about__title" data-lines>I build for places people walk into: a burger shop, a café, a clinic.</h2>
+      <figure class="about__photo" data-wipe>
+        <pic name="mohammad" alt="Mohammad Ashmar outdoors at dusk, with hazy hills behind" sizes="(min-width: 960px) 34vw, 78vw"></pic>
+      </figure>
+      <div class="about__text">
+        <p>I’m a Computer Science student and the founder of M.ASH, the studio I run for client websites. I like turning an idea into something a business can actually use, and I get better by building real projects from start to finish.</p>
+        <p>Design and code stay in the same hands, so what you approve is what gets built.</p>
+        <dl class="about__rules">
+          <div><dt>Start with the place</dt><dd>Colors, type and layout come from the business itself. Dr. Smashed and DERMA Beauty shouldn’t look related, and they don’t.</dd></div>
+          <div><dt>Treat Arabic as a first language</dt><dd>Right-to-left gets its own typesetting and its own layout, never a flipped copy.</dd></div>
+          <div><dt>Finish the parts nobody sees</dt><dd>Loading speed, contrast, keyboard access and metadata are part of the job. This site is held to the same rules.</dd></div>
+        </dl>
+      </div>
+    </section>
 
+    <section class="services" id="services" aria-labelledby="services-title">
+      <h2 id="services-title" data-lines>What I can build for you</h2>
+      <div class="services__list">
+        <details name="service" open>
+          <summary><span>Business websites</span></summary>
+          <p>Modern, responsive websites with a clear structure, easy navigation and a design made for your business. Menus, bookings and WhatsApp orders included where they help.</p>
+        </details>
+        <details name="service">
+          <summary><span>Interfaces from a design</span></summary>
+          <p>You already have the design. I turn it into a responsive, maintainable interface and keep the details intact.</p>
+        </details>
+        <details name="service">
+          <summary><span>Front-end development</span></summary>
+          <p>Interactive interfaces that work smoothly on desktop, tablet and mobile, written in plain JavaScript or React.</p>
+        </details>
+        <details name="service">
+          <summary><span>Back-end and APIs</span></summary>
+          <p>Structured server code in Node.js and Express that connects your application’s logic with its data and its front end.</p>
+        </details>
+        <details name="service">
+          <summary><span>Full-stack web apps</span></summary>
+          <p>Complete applications: the interface, the API, the business logic and the database, built to work as one.</p>
+        </details>
+        <details name="service">
+          <summary><span>Databases</span></summary>
+          <p>Data models designed around what the application needs, with SQL and Prisma.</p>
+        </details>
+      </div>
+      <div class="skills">
+        <h3>What I work with</h3>
+        <dl>
+          <div><dt>Interface</dt><dd>HTML, CSS, JavaScript, TypeScript, React, Astro, Tailwind CSS</dd></div>
+          <div><dt>Motion</dt><dd>GSAP, Motion, CSS animation</dd></div>
+          <div><dt>Server</dt><dd>Node.js, Express.js</dd></div>
+          <div><dt>Data</dt><dd>MySQL, MongoDB, Prisma</dd></div>
+          <div><dt>Delivery</dt><dd>Git, GitHub, Cloudflare Pages</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title" class="contact__title">
+        <span data-drift="-1">Tell me about</span>
+        <span data-drift="1">your business.</span>
+      </h2>
+      <!--email-->
+      <form class="form" data-form data-to="%EMAIL%" novalidate>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
+          <p class="field__error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="business">Business or project <span>(optional)</span></label>
+          <input id="business" name="business" type="text" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="message">What do you need?</label>
+          <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
+          <p class="field__error" id="message-error"></p>
+        </div>
+        <button class="btn btn--solid" type="submit"><span>Write the email</span></button>
+        <p class="form__note">This opens your email app with the message ready to send. Nothing is stored here.</p>
+        <div class="form__status" data-status>
+          <p role="status"></p>
+          <button class="btn" type="button" hidden data-copy-draft><span>Copy the message</span></button>
+        </div>
+      </form>
+      <!--/email-->
+      <!--no-email-->
+      <p class="contact__lead">Message me on Instagram with what you do and what you need.</p>
+      <!--/no-email-->
+      <div class="contact__direct">
+        <!--email-->
+        <p>Or write to me directly</p>
+        <a class="contact__mail" href="mailto:%EMAIL%">%EMAIL%</a>
+        <button class="btn" type="button" data-copy="%EMAIL%"><span aria-live="polite">Copy address</span></button>
+        <!--/email-->
+        <ul>
+          <li><a href="https://www.instagram.com/mash_.dev/" target="_blank" rel="noopener me">Instagram<span class="sr"> (opens in a new tab)</span></a></li>
+          <li><a href="https://github.com/mohammad-ashmar" target="_blank" rel="noopener me">GitHub<span class="sr"> (opens in a new tab)</span></a></li>
+          <li><a href="https://mash-dev.mashdevs.workers.dev/" target="_blank" rel="noopener">M.ASH studio<span class="sr"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p class="foot__name" translate="no">Mohammad Ashmar</p>
+    <p>Founder and web developer, M.ASH. South Lebanon.</p>
+    <nav aria-label="Footer">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+      <a href="#home">Back to top</a>
+    </nav>
+    <p class="foot__legal">© 2026 Mohammad Ashmar</p>
+  </footer>
+
+  <span class="pointer" aria-hidden="true" data-pointer>Visit site</span>
+  <script type="module" src="/src/js/main.js"></script>
 </body>
 </html>
