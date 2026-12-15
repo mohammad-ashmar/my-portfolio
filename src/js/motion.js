@@ -134,6 +134,24 @@ function photo() {
     .from(figure.querySelector('img'), { scale: 1.12, duration: 1.6 }, 0);
 }
 
+/** Skills: each row's marks are drawn along the reading axis, like its rule. */
+function skills() {
+  for (const row of document.querySelectorAll('.skills dl > div')) {
+    gsap.fromTo(
+      row.querySelectorAll('svg'),
+      { clipPath: 'inset(0% 100% 0% 0%)' },
+      {
+        clipPath: 'inset(0% 0% 0% 0%)',
+        duration: 0.7,
+        ease: 'turn',
+        stagger: 0.05,
+        clearProps: 'clipPath',
+        scrollTrigger: { trigger: row, start: 'top 85%', once: true },
+      },
+    );
+  }
+}
+
 /** A label that trails the mouse across project previews. */
 function pointer() {
   const label = document.querySelector('[data-pointer]');
@@ -177,6 +195,7 @@ export async function initMotion() {
     ...[...document.querySelectorAll('.work article')].map((el) => [MOVES, () => reveal(el)]),
     [MOVES, headings],
     [MOVES, photo],
+    [MOVES, skills],
     [`${MOVES} and (min-width: 60rem)`, depth],
     [`${MOVES} and (hover: hover) and (pointer: fine)`, pointer],
   ];

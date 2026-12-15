@@ -1,5 +1,5 @@
 {
- "portrait": {
+ "portrait-color": {
   "w": 683,
   "h": 937,
   "widths": [
@@ -7,7 +7,7 @@
    683
   ]
  },
- "mohammad": {
+ "about": {
   "w": 840,
   "h": 1050,
   "widths": [
@@ -133,6 +133,14 @@
    720
   ]
  },
+ "qahwamenu-m-ar": {
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   360,
+   720
+  ]
+ },
  "karim-m-en": {
   "w": 780,
   "h": 1688,
@@ -150,6 +158,14 @@
   ]
  },
  "karimmenu-m-en": {
+  "w": 780,
+  "h": 1688,
+  "widths": [
+   360,
+   720
+  ]
+ },
+ "karimmenu-m-ar": {
   "w": 780,
   "h": 1688,
   "widths": [

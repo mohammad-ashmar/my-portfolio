@@ -125,13 +125,16 @@
   background: var(--bg);
   overflow: hidden;
 }
+/* Arabic always lies on top, so one wipe position describes every state. */
+.shot__view {
+  position: relative;
+}
 .shot__view + .shot__view {
   position: absolute;
   inset: 0;
 }
-.shot__view[hidden] {
-  display: block !important;
-  visibility: hidden;
+.shot__view[data-view='ar'] {
+  z-index: 1;
 }
 .shot--phone {
   border-radius: clamp(0.9rem, 1.6vw, 1.6rem);

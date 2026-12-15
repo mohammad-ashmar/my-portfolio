@@ -270,7 +270,7 @@ main:focus {
   padding: 0;
   border: 0;
   background: none;
-  opacity: 0.72;
+  opacity: 0.8;
   transition: opacity var(--fast);
 }
 .axis button[aria-pressed='true'] {
@@ -288,6 +288,7 @@ main:focus {
   height: 2.75rem;
   min-width: 4rem;
   cursor: pointer;
+  touch-action: pan-y;
   overflow: clip;
   overflow-clip-margin: 4px;
 }
@@ -358,7 +359,8 @@ main:focus {
   min-height: 2.75rem;
   font-family: var(--display);
   font-weight: 700;
-  font-size: 1.1875rem;
+  font-size: clamp(0.9rem, 4.6vw, 1.1875rem);
+  white-space: nowrap;
   letter-spacing: -0.02em;
   text-decoration: none;
 }
