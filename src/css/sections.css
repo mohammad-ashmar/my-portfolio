@@ -71,7 +71,7 @@
   }
 }
 
-/* Skills: one ruled row per discipline, every mark in the same ink. */
+/* Skills: one ruled row per discipline, every mark in its own brand colors. */
 .skills h3 {
   margin-bottom: 1.5rem;
   font-size: clamp(1.625rem, 5.8vw, 2.5rem);
@@ -100,11 +100,11 @@
   font-weight: 600;
   line-height: 1.2;
 }
-.skills svg {
+.skills img {
   flex: none;
   width: 2.25rem;
   height: 2.25rem;
-  fill: currentColor;
+  object-fit: contain;
 }
 @media (min-width: 60rem) {
   .skills {
@@ -126,7 +126,7 @@
   .skills li {
     font-size: 1.1875rem;
   }
-  .skills svg {
+  .skills img {
     width: 2.75rem;
     height: 2.75rem;
   }

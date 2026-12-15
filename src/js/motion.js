@@ -138,7 +138,7 @@ function photo() {
 function skills() {
   for (const row of document.querySelectorAll('.skills dl > div')) {
     gsap.fromTo(
-      row.querySelectorAll('svg'),
+      row.querySelectorAll('img'),
       { clipPath: 'inset(0% 100% 0% 0%)' },
       {
         clipPath: 'inset(0% 0% 0% 0%)',

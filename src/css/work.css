@@ -67,6 +67,9 @@
   --fg: #fdf8ef;
   --accent: #fdf8ef;
   --on-accent: #3a4127;
+  /* The button already wears the text color, so its hover fill needs another. */
+  --hover: #3a4127;
+  --on-hover: #fdf8ef;
 }
 
 .sheet__head {
@@ -187,8 +190,9 @@
 
 /* Three languages, side by side: a swipeable row on phones. */
 .trio {
+  --gap: 1rem;
   display: flex;
-  gap: 1rem;
+  gap: var(--gap);
   margin-inline: calc(var(--gutter) * -1);
   padding-inline: var(--gutter);
   overflow-x: auto;
@@ -202,6 +206,10 @@
   border: 0;
   background: none;
   overflow: visible;
+}
+/* The row scrolls, so each phone carries its own link. They meet in the gaps. */
+.trio .sheet__cover {
+  inset-inline: calc(var(--gap) / -2);
 }
 .trio img {
   border: 2px solid color-mix(in srgb, var(--fg) 22%, transparent);
@@ -328,8 +336,8 @@
   }
   .trio {
     display: grid;
+    --gap: 1.6vw;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.6vw;
     margin: 0;
     padding: 0;
     overflow: visible;

@@ -40,7 +40,7 @@ Both are read at build time. Copy `.env.example` to `.env` for local use.
 - `src/js/intro.js`, `menu.js`, `contact.js`: needed on the first screen.
 - `src/js/scroll.js`: loaded right after, with the scroll motion and language switching.
 - `src/images.json`: sizes of the files in `public/img/`.
-- `public/icons.svg`: technology logos for the skills list, from Simple Icons (CC0) and motion.dev.
+- `public/icons/`: technology logos in their brand colors, from Devicon (MIT), SVGL, Simple Icons (CC0) and motion.dev.
 
 To add a project image, save it as `public/img/<name>-<width>.avif` and `.webp`, then list it in `src/images.json`.
 

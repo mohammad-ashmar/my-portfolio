@@ -230,8 +230,8 @@ main:focus {
   color: var(--lime);
 }
 .btn--accent {
-  --fill: var(--fg);
-  --over: var(--bg);
+  --fill: var(--hover, var(--fg));
+  --over: var(--on-hover, var(--bg));
   background: var(--accent);
   border-color: var(--accent);
   color: var(--on-accent);
