@@ -38,12 +38,6 @@
 .sheet + .pair {
   margin-top: calc(var(--tilt) * -1);
 }
-.sheet--smashed {
-  --bg: #0b0a09;
-  --fg: #f6f2ec;
-  --accent: #ff7a00;
-  --on-accent: #0b0a09;
-}
 .sheet--khal {
   --bg: #2a170d;
   --fg: #f3dccb;
@@ -85,7 +79,6 @@
 .sheet__name span {
   display: inline-block;
 }
-.sheet--smashed .sheet__name,
 .sheet--khal .sheet__name,
 .sheet--derma .sheet__name,
 .sheet--qahwa .sheet__name {
@@ -256,27 +249,6 @@
     justify-content: space-between;
     align-items: center;
     gap: 2rem;
-  }
-
-  /* Dr. Smashed: billboard, running off the right edge */
-  .sheet--smashed .sheet__head {
-    grid-template-columns: 7fr 5fr;
-    align-items: end;
-    gap: 2rem 4vw;
-  }
-  .sheet--smashed .shot--wide {
-    width: 75vw;
-    margin-inline: auto calc(var(--gutter) * -1);
-    border-radius: 0.9rem 0 0 0.9rem;
-    border-right: 0;
-  }
-  .sheet--smashed .sheet__media {
-    padding-bottom: 5vw;
-  }
-  .sheet--smashed .sheet__media .shot--phone {
-    right: auto;
-    left: 0;
-    width: 19vw;
   }
 
   /* AL KHAL: the same page, read from the right */
