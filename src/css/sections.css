@@ -217,6 +217,241 @@
   }
 }
 
+/* Education & Experience: ruled rows like the skills list. Each status is the
+   axis in miniature: the knob stands where things are. */
+.path {
+  display: grid;
+  gap: 3rem;
+  padding: var(--section) var(--gutter);
+  background: var(--paper);
+}
+.path__intro {
+  display: grid;
+  gap: 1.25rem;
+}
+.path__intro h2 {
+  font-size: clamp(2.25rem, 8.4vw, 3.5rem);
+  text-wrap: balance;
+}
+.path__intro p {
+  max-width: 30rem;
+  color: var(--ink-soft);
+}
+.path__group {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--ink);
+}
+.path__label {
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.path__list {
+  padding: 0;
+  list-style: none;
+}
+.entry {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+.entry + .entry {
+  margin-top: 1rem;
+  padding-top: 2rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.entry__name {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 7vw, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.entry__name span {
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+.entry__role {
+  font: 600 1.125em/1.3 var(--display);
+  letter-spacing: -0.01em;
+}
+.entry__meta {
+  color: var(--ink-soft);
+}
+.entry__text {
+  max-width: 38rem;
+  margin-top: 0.5rem;
+}
+
+/* Status: the line and knob of the axis, small. */
+.status {
+  --at: 1;
+  --track: 2.75rem;
+  --dot: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+  font: 600 0.9375rem/1.3 var(--display);
+}
+.status__axis {
+  position: relative;
+  flex: none;
+  width: var(--track);
+  height: var(--dot);
+  background: linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat;
+}
+.status__knob {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  background: currentColor;
+  translate: calc(var(--at) * (var(--track) - var(--dot))) 0;
+}
+/* Under way: violet, the knob partway along. */
+.status--now {
+  --at: 0.55;
+  color: var(--violet);
+}
+/* Waiting on someone else: the knob is at the end but still open. */
+.status--wait .status__knob {
+  border: 2px solid currentColor;
+  background: var(--paper);
+}
+
+.entry__steps {
+  display: grid;
+  width: 100%;
+  max-width: 38rem;
+  margin-top: 0.75rem;
+}
+.entry__steps > div {
+  display: grid;
+  gap: 0.25rem;
+  padding-block: 0.85rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+}
+.entry__steps dt {
+  font-size: 1rem;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+.entry__steps .status {
+  margin: 0;
+}
+
+/* The capstone sits inside the bootcamp, as a smaller sheet of its own. */
+.capstone {
+  display: grid;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 44rem;
+  margin-top: 1rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--paper);
+  --focus: var(--lime);
+}
+.capstone__kind {
+  font: 600 0.9375rem/1.3 var(--display);
+  color: var(--lime);
+}
+.capstone__name {
+  font: 800 clamp(2rem, 8vw, 3.5rem) / 1 var(--display);
+  letter-spacing: -0.04em;
+}
+.capstone p:not([class]) {
+  color: var(--on-ink-soft);
+}
+.capstone__tech {
+  font-size: 0.9375em;
+}
+.capstone__note {
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--paper) 28%, transparent);
+  font-size: 0.9375em;
+  color: var(--on-ink-soft);
+}
+
+.entry__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin-top: 1rem;
+}
+.entry__facts div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.entry__facts dd {
+  font: 800 clamp(2.5rem, 10vw, 4rem) / 1 var(--display);
+  letter-spacing: -0.04em;
+}
+.entry__facts dt {
+  font: 600 0.9375rem/1.3 var(--display);
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+.entry__sub {
+  margin-top: 1.25rem;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.entry__topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  column-gap: 2rem;
+  width: 100%;
+}
+.entry__topics li {
+  padding-block: 0.6rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 60rem) {
+  .path {
+    gap: 4rem;
+  }
+  .path__intro {
+    grid-template-columns: 4fr 7fr;
+    align-items: end;
+    gap: 2rem 8vw;
+  }
+  .path__intro h2 {
+    font-size: clamp(3rem, 5vw, 6rem);
+    max-width: 10ch;
+  }
+  .path__intro p {
+    font-size: 1.15em;
+  }
+  .path__group {
+    grid-template-columns: 4fr 7fr;
+    gap: 8vw;
+    padding-top: 2.25rem;
+  }
+  .path__label {
+    position: sticky;
+    top: 6rem;
+    align-self: start;
+    font-size: 1.5rem;
+  }
+  .entry__steps > div {
+    grid-template-columns: 10rem 1fr;
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
 /* Contact */
 .contact {
   display: grid;

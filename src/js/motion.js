@@ -152,6 +152,24 @@ function skills() {
   }
 }
 
+/** Education & Experience: each label wipes in along the axis, then its knobs travel to where they stand. */
+function path() {
+  for (const group of document.querySelectorAll('.path__group')) {
+    gsap
+      .timeline({ scrollTrigger: { trigger: group, start: 'top 80%', once: true } })
+      .fromTo(
+        group.querySelector('.path__label'),
+        { clipPath: 'inset(-10% 105% -20% -5%)', x: -60 },
+        { clipPath: 'inset(-10% -5% -20% -5%)', x: 0, duration: 1.1, clearProps: 'all' },
+      )
+      .from(
+        group.querySelectorAll('.status__knob'),
+        { x: (i, knob) => -knob.offsetLeft - parseFloat(getComputedStyle(knob).translate), duration: 1, ease: 'turn', stagger: 0.1 },
+        0.25,
+      );
+  }
+}
+
 /** A label that trails the mouse across project previews. */
 function pointer() {
   const label = document.querySelector('[data-pointer]');
@@ -196,6 +214,7 @@ export async function initMotion() {
     [MOVES, headings],
     [MOVES, photo],
     [MOVES, skills],
+    [MOVES, path],
     [`${MOVES} and (min-width: 60rem)`, depth],
     [`${MOVES} and (hover: hover) and (pointer: fine)`, pointer],
   ];

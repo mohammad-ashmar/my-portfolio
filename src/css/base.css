@@ -364,6 +364,12 @@ main:focus {
   letter-spacing: -0.02em;
   text-decoration: none;
 }
+/* Below 360px the full name needs a little less room to stay clear of the Menu button. */
+@media (max-width: 22.49rem) {
+  .top__name {
+    font-size: 4.2vw;
+  }
+}
 .top__nav {
   display: none;
   gap: 2.25rem;

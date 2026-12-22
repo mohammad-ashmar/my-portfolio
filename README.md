@@ -1,4 +1,4 @@
-# Mohamed Mahdi Ashmar: portfolio
+# Mohammad Mahdi Ashmar: portfolio
 
 A static, single-page portfolio. HTML, CSS and JavaScript, animated with GSAP and built with Vite.
 

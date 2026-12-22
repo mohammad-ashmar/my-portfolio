@@ -388,3 +388,71 @@
     padding-bottom: 4.5rem;
   }
 }
+
+/* BEANZ: cobalt and cream, the page read from the left. It follows the pair,
+   so the pair keeps room underneath for its slanted top edge to overlap. */
+.sheet--beanz {
+  --bg: #08348b;
+  --fg: #fbf4e6;
+  --accent: #fbf4e6;
+  --on-accent: #08348b;
+  --hover: #0b1b47;
+  --on-hover: #fbf4e6;
+  padding-bottom: 4.5rem;
+}
+.pair + .sheet {
+  margin-top: calc(var(--tilt) * -1);
+}
+@media (min-width: 40rem) {
+  .sheet--beanz .sheet__foot {
+    justify-items: start;
+  }
+}
+@media (max-width: 59.99rem) {
+  .pair:has(+ .sheet) .sheet + .sheet {
+    padding-bottom: calc(4.5rem + var(--tilt));
+  }
+}
+@media (min-width: 60rem) {
+  .pair:has(+ .sheet) .sheet {
+    padding-bottom: calc(clamp(4rem, 7vw, 7rem) + var(--tilt));
+  }
+  .sheet--beanz {
+    grid-template-columns: minmax(0, 1fr) 60vw;
+    grid-template-areas: 'name name' 'copy media' 'foot media';
+    gap: 2.5rem 9vw;
+    padding-bottom: clamp(4rem, 7vw, 7rem);
+  }
+  .sheet--beanz .sheet__head {
+    display: contents;
+  }
+  .sheet--beanz .sheet__name {
+    grid-area: name;
+  }
+  .sheet--beanz .sheet__copy {
+    grid-area: copy;
+    align-self: end;
+  }
+  .sheet--beanz .sheet__media {
+    grid-area: media;
+    padding-bottom: 5vw;
+    margin-inline-end: calc(var(--gutter) * -1);
+  }
+  .sheet--beanz .shot--wide {
+    width: 100%;
+    margin: 0;
+    border-radius: 0.9rem 0 0 0.9rem;
+    border-right: 0;
+  }
+  /* The phone stands in the gap between the headline and the photograph. */
+  .sheet--beanz .sheet__media .shot--phone {
+    right: auto;
+    left: 40%;
+    width: 11.5vw;
+  }
+  .sheet--beanz .sheet__foot {
+    grid-area: foot;
+    grid-template-columns: 1fr;
+    align-self: start;
+  }
+}
