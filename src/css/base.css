@@ -512,8 +512,11 @@ html:not(.js) .top {
   align-content: center;
   justify-items: start;
   gap: 1.5rem;
-  min-height: 100svh;
+  min-height: calc(100svh - 4.25rem);
   padding: var(--gutter);
+}
+.lost footer {
+  padding: 0 var(--gutter) 1.5rem;
 }
 .lost h1 {
   max-width: 11ch;
