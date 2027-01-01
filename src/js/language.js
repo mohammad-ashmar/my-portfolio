@@ -165,7 +165,7 @@ function initPreview(axis, work) {
 
 /* Work: one switch turns the section's words, its layout and its previews. */
 
-const LABELS = { arAlt: 'alt', arLabel: 'aria-label', arCover: 'data-cover' };
+const LABELS = { arAlt: 'alt', arLabel: 'aria-label', arCover: 'data-cover', arHref: 'href' };
 
 /** Arabic is written in the HTML beside the English, which is kept the first time it is replaced. */
 function translate(root, lang) {
@@ -208,7 +208,6 @@ function initWork(work) {
       work.dir = lang === 'ar' ? 'rtl' : 'ltr';
       translate(work, lang);
       work.querySelector('[data-filter-status]').textContent = '';
-      for (const row of work.querySelectorAll('.trio')) row.scrollLeft = 0;
     });
     for (const { card } of previews) {
       near.unobserve(card);
@@ -216,14 +215,19 @@ function initWork(work) {
     }
   };
 
+  return turnSection(work, work.querySelector('[data-work-axis]'), { lines, words, apply });
+}
+
+/** A section's own switch: its title leaves one way, the words change, and it returns from the other. */
+function turnSection(section, axis, { lines, words, apply }) {
   let turn;
-  return bindAxis(work.querySelector('[data-work-axis]'), (lang) => {
+  return bindAxis(axis, (lang) => {
     turn?.progress(1);
-    const { top, bottom } = work.getBoundingClientRect();
+    const { top, bottom } = section.getBoundingClientRect();
     if (reduced.matches || bottom < 0 || top > innerHeight) return apply(lang);
 
     const side = lang === 'ar' ? 1 : -1; // Arabic arrives from the right.
-    const width = work.offsetWidth;
+    const width = section.offsetWidth;
     turn = gsap
       .timeline()
       .to(lines, { x: -side * width, duration: 0.4, ease: 'power3.in', stagger: 0.04 })
@@ -237,7 +241,37 @@ function initWork(work) {
   });
 }
 
+/** The footer stands right under Contact, so both always speak the same language. */
+function initContact(contact, foot) {
+  const apply = (lang) => {
+    for (const root of [contact, foot]) {
+      root.lang = lang;
+      root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      translate(root, lang);
+    }
+    ScrollTrigger.refresh();
+  };
+  return turnSection(contact, contact.querySelector('[data-contact-axis]'), {
+    lines: contact.querySelectorAll('.contact__line'),
+    words: [...contact.querySelectorAll('.marker [data-swap], .contact__lead, .contact__body'), ...foot.children],
+    apply,
+  });
+}
+
+/** Education & Experience has no switch of its own: it follows the hero, always from off screen. */
+function turnPath(lang) {
+  const path = document.querySelector('[data-path]');
+  path.lang = lang;
+  path.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  translate(path, lang);
+}
+
 export function initLanguage() {
   const turnWork = initWork(document.querySelector('[data-work]'));
-  initHero(document.querySelector('[data-hero]'), document.querySelector('[data-about]'), turnWork);
+  const turnContact = initContact(document.querySelector('[data-contact]'), document.querySelector('[data-foot]'));
+  initHero(document.querySelector('[data-hero]'), document.querySelector('[data-about]'), (lang) => {
+    turnWork(lang);
+    turnPath(lang);
+    turnContact(lang);
+  });
 }

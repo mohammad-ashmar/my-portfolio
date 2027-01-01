@@ -23,10 +23,11 @@ function shots() {
 
 // Everything that depends on scrolling arrives after the first screen.
 Promise.all([import('./motion.js'), import('./navigation.js')]).then(
-  ([{ MOVES, headings, depth }, { initHeader }]) => {
+  ([{ MOVES, headings, depth, signature }, { initHeader }]) => {
     const mm = gsap.matchMedia();
     mm.add(MOVES, headings);
     mm.add(MOVES, shots);
+    mm.add(MOVES, signature);
     mm.add(`${MOVES} and (min-width: 60rem)`, depth);
     initHeader();
   },

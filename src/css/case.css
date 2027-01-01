@@ -141,7 +141,7 @@
 }
 
 .case__engine {
-  --focus: var(--lime);
+  --focus: var(--cobalt-light);
   background: var(--ink);
   color: var(--paper);
 }
@@ -166,7 +166,7 @@
   content: counter(step);
   grid-row: span 2;
   font: 800 2.25rem/0.95 var(--display);
-  color: var(--lime);
+  color: var(--cobalt-light);
 }
 .steps h3 {
   font-size: 1.5rem;
@@ -195,7 +195,7 @@
 .route li:not(:last-child)::after {
   content: '';
   position: absolute;
-  background: var(--lime);
+  background: var(--cobalt-light);
 }
 .route li::before {
   top: 0.35rem;
@@ -248,7 +248,9 @@
 }
 
 .case__next {
-  background: var(--lime);
+  --focus: var(--paper);
+  background: var(--cobalt);
+  color: var(--paper);
 }
 .case__cta {
   display: flex;

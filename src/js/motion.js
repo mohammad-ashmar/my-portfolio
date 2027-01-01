@@ -55,26 +55,6 @@ export function headings() {
   }
 }
 
-/** The leading card enters tilted toward the reading direction and levels out. */
-function tilt(card) {
-  const edge = (px) => `polygon(0px ${px}px, 100% 0px, 100% 100%, 0px 100%)`;
-  gsap.fromTo(
-    card,
-    { clipPath: () => edge(gsap.utils.clamp(28, 88, innerWidth * 0.05)) },
-    {
-      clipPath: edge(0),
-      ease: 'none',
-      scrollTrigger: {
-        trigger: card,
-        start: 'top bottom',
-        end: 'top 15%',
-        scrub: true,
-        invalidateOnRefresh: true,
-      },
-    },
-  );
-}
-
 /** Name, then screens: both wipe in from the side the project is read from. */
 function reveal(article) {
   const rtl = article.dataset.from === 'rtl';
@@ -177,22 +157,48 @@ function sides() {
   }
 }
 
-/** Education & Experience: each label wipes in along the axis, then its knobs travel to where they stand. */
+/** Education & Experience: each tab wipes in along the axis, then the line is drawn down and its knobs ride it into place. */
 function path() {
-  for (const group of document.querySelectorAll('.path__group')) {
+  const root = document.querySelector('[data-path]');
+  // Asked again on every refresh, as the language can change before anyone gets here.
+  const closed = () => (root.dir === 'rtl' ? 'inset(0% 0% 0% 100%)' : 'inset(0% 100% 0% 0%)');
+  for (const group of root.querySelectorAll('.path__group')) {
     gsap
-      .timeline({ scrollTrigger: { trigger: group, start: 'top 80%', once: true } })
+      .timeline({ scrollTrigger: { trigger: group, start: 'top 80%', once: true, invalidateOnRefresh: true } })
       .fromTo(
         group.querySelector('.path__label'),
-        { clipPath: 'inset(-10% 105% -20% -5%)', x: -60 },
-        { clipPath: 'inset(-10% -5% -20% -5%)', x: 0, duration: 1.1, clearProps: 'all' },
+        { clipPath: closed },
+        { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, clearProps: 'clipPath' },
+      )
+      .fromTo(
+        group.querySelectorAll('.entry__line'),
+        { clipPath: 'inset(0% -1rem 100% -1rem)' },
+        { clipPath: 'inset(0% -1rem 0% -1rem)', duration: 1, ease: 'turn', stagger: 0.15, clearProps: 'clipPath' },
+        0.2,
       )
       .from(
-        group.querySelectorAll('.status__knob'),
-        { x: (i, knob) => -knob.offsetLeft - parseFloat(getComputedStyle(knob).translate), duration: 1, ease: 'turn', stagger: 0.1 },
-        0.25,
+        group.querySelectorAll('.entry__knob'),
+        { y: (i, knob) => -knob.offsetTop - knob.offsetHeight, duration: 1, ease: 'turn', stagger: 0.15, clearProps: 'transform' },
+        0.2,
       );
   }
+}
+
+/** Footer: the name is signed once, along the reading axis. */
+export function signature() {
+  const foot = document.querySelector('[data-foot]');
+  const closed = () => (foot.dir === 'rtl' ? 'inset(-10% 0% -20% 100%)' : 'inset(-10% 100% -20% 0%)');
+  gsap.fromTo(
+    foot.querySelector('.foot__name'),
+    { clipPath: closed },
+    {
+      clipPath: 'inset(-10% 0% -20% 0%)',
+      duration: 1.3,
+      ease: 'turn',
+      clearProps: 'clipPath',
+      scrollTrigger: { trigger: foot, start: 'top 90%', once: true, invalidateOnRefresh: true },
+    },
+  );
 }
 
 /** A label that trails the mouse across project previews. */
@@ -236,13 +242,13 @@ export async function initMotion() {
   const parts = [
     [MOVES, heroExit],
     [MOVES, drift],
-    ...[...document.querySelectorAll('[data-tilt]')].map((el) => [MOVES, () => tilt(el)]),
     ...[...document.querySelectorAll('.work article')].map((el) => [MOVES, () => reveal(el)]),
     [MOVES, headings],
     [MOVES, photo],
     [MOVES, ways],
     [MOVES, sides],
     [MOVES, path],
+    [MOVES, signature],
     [`${MOVES} and (min-width: 60rem)`, depth],
     [`${MOVES} and (hover: hover) and (pointer: fine)`, pointer],
   ];

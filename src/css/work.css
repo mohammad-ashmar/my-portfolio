@@ -12,21 +12,15 @@
   gap: 2rem;
   padding: var(--section) var(--gutter) clamp(2.5rem, 5vw, 4.5rem);
 }
-.work__title,
-.contact__title {
-  font-size: clamp(1.9rem, 8.6vw, 9rem);
+.work__title {
+  font-size: clamp(2.6rem, 11vw, 9rem);
   font-weight: 800;
   letter-spacing: -0.035em;
 }
-.work__title {
-  font-size: clamp(2.6rem, 11vw, 9rem);
-}
-.work__title > span,
-.contact__title span {
+.work__title > span {
   display: block;
 }
-.work__title > span + span,
-.contact__title span + span {
+.work__title > span + span {
   text-align: end;
 }
 .work__line {
@@ -121,24 +115,45 @@
   }
 }
 
-/* The grid: twelve columns on a wide screen, two on a tablet, one on a phone.
-   Each card keeps its own project's colors. */
+/* One grid, one card. Three columns on a wide screen, two on a tablet, one on a phone, and the
+   cards in a row are as tall as its tallest. Each card keeps its own project's colors. */
 .work__grid {
-  --gap: clamp(0.75rem, 1.3vw, 1.5rem);
-  --edge: clamp(0.75rem, 4.2vw, 5rem);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--gap);
-  padding-inline: var(--edge);
+  gap: clamp(1rem, 1.6vw, 1.75rem);
+  padding-inline: var(--gutter);
+}
+/* A card left alone in the last row stands in its middle. Filtered-out cards don't count. */
+@media (min-width: 46rem) and (max-width: 71.99rem) {
+  .work__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .card {
+    grid-column: span 2;
+  }
+  .card:nth-child(2n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: 2 / span 2;
+  }
+}
+@media (min-width: 72rem) {
+  .work__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .card:nth-child(3n + 1 of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: 2;
+  }
 }
 .card {
   --focus: var(--fg);
-  --pad: clamp(1.25rem, 2.6vw, 2.75rem);
+  --pad: clamp(1.125rem, 1.5vw, 1.75rem);
+  --step: 1rem;
+  --bar: 2.75rem;
   position: relative;
   container-type: inline-size;
   border-radius: var(--radius);
   background: var(--bg);
   color: var(--fg);
+  font-size: 1.0625rem;
   overflow: clip;
 }
 .card--hotel {
@@ -161,8 +176,8 @@
 .card--vaubrenne {
   --bg: var(--ink);
   --fg: var(--paper);
-  --accent: var(--lime);
-  --on-accent: var(--ink);
+  --accent: var(--cobalt);
+  --on-accent: var(--paper);
 }
 .card--karim {
   --bg: #545d3b;
@@ -193,30 +208,44 @@
 }
 
 .card__in {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto 1fr auto;
-  gap: clamp(1.5rem, 4cqi, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--step);
   height: 100%;
-  padding: var(--pad);
+  padding: 0.375rem var(--pad) var(--pad);
 }
 .card__head {
   display: grid;
-  gap: 1.4rem;
+  gap: 0.875rem;
 }
-.card__cat {
-  padding-bottom: 0.7rem;
+/* What it is on one side, its control on the other. */
+.card__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: var(--bar);
   border-bottom: 1px solid color-mix(in srgb, var(--fg) 34%, transparent);
   font-family: var(--display);
   font-weight: 600;
-  font-size: 1rem;
+  font-size: clamp(0.875rem, 4.4cqi, 1rem);
   line-height: 1.3;
+  white-space: nowrap;
+}
+.card .axis {
+  --knob: 1.125rem;
+  flex: 0 1 12.5rem;
+  gap: 0.6rem;
+}
+.card .axis__line {
+  min-width: 2.5rem;
 }
 .card__name {
-  font-size: clamp(2.6rem, 11.5cqi, 6rem);
+  font-size: clamp(1.625rem, 10.4cqi, 3.25rem);
   font-weight: 800;
-  line-height: 0.98;
+  line-height: 1.05;
   letter-spacing: -0.04em;
+  white-space: nowrap;
 }
 .work[dir='rtl'] .card__name {
   text-align: right;
@@ -228,10 +257,15 @@
   color: var(--accent);
 }
 .card__copy {
-  display: grid;
-  align-content: start;
-  gap: 0.8rem;
-  max-width: 38rem;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.5rem;
+  line-height: 1.45;
+}
+/* Arabic letters carry marks above and below. */
+.work[lang='ar'] .card__copy {
+  line-height: 1.5;
 }
 .card__copy [lang='ar'] {
   font-weight: 600;
@@ -239,33 +273,36 @@
 .card__kind {
   font-family: var(--display);
   font-weight: 600;
-  font-size: 1.0625em;
-  line-height: 1.4;
+  line-height: 1.35;
 }
+/* Beside a longer card, the spare room is shared above and below this line. */
 .card__tech {
+  margin-block: auto;
+  padding-top: 0.25rem;
   font-size: 0.9375em;
   opacity: 0.86;
 }
-.card__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-}
-.card .axis {
-  flex: 1 1 15rem;
-  max-width: 24rem;
+.card__foot .btn {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.25rem 0.5rem;
+  text-align: center;
+  font-size: clamp(0.875rem, 4.7cqi, 1.0625rem);
 }
 .work [lang='ar'] .btn,
 .work[lang='ar'] .btn {
   line-height: 1.4;
 }
 
-/* Screenshots */
+/* Screenshots: the same frame on every card, with the devices standing inside it. */
 .card__media {
   position: relative;
-  align-self: end;
+  flex: none;
+  aspect-ratio: 3 / 2;
+  min-height: 0;
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--fg) 12%, var(--bg));
+  overflow: clip;
 }
 .card__cover {
   position: absolute;
@@ -298,155 +335,136 @@
   transition: scale 0.9s var(--ease);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .card__media:hover .shot--wide img {
+  .card__media:hover .shot img {
     scale: 1.02;
   }
 }
-
-/* A phone shows one whole screenshot. The second device joins when there is room for both. */
-.duet .shot--phone,
-.stack .shot--phone,
-.card--hotel .card__media .shot--phone {
-  display: none;
+.card__media .shot--wide {
+  position: absolute;
+  inset-block-start: 9%;
+  inset-inline-start: 4%;
+  width: 74%;
+  border-radius: 0.4rem;
 }
-@container (min-width: 30rem) {
-  .duet {
-    display: grid;
-    grid-template-columns: 72fr 28fr;
-    gap: 3cqi;
-    align-items: end;
-  }
-  .duet .shot--phone {
-    display: block;
-    border-radius: 2cqi;
-  }
-  .stack {
-    padding-bottom: 30cqi;
-  }
-  .stack .shot--phone {
-    display: block;
-    position: absolute;
-    z-index: 2;
-    inset-inline-end: 3cqi;
-    bottom: 0;
-    width: 27cqi;
-    border-radius: 3cqi;
-  }
+.card__media .shot--phone {
+  position: absolute;
+  z-index: 2;
+  inset-block-end: 8%;
+  inset-inline-end: 4%;
+  width: 22%;
+  border-radius: 3cqi;
 }
-.duo {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4cqi;
+.solo .shot--wide {
+  inset-block-start: 8%;
+  inset-inline-start: 5%;
+  width: 90%;
+}
+/* Phones alone run off the bottom of the frame. */
+.duo,
+.trio {
+  display: flex;
   align-items: start;
+  justify-content: center;
+  gap: 5%;
+  padding-inline: 5%;
+}
+.duo .shot--phone {
+  position: relative;
+  inset: auto;
+  flex: 0 0 38%;
+  margin-top: 7%;
 }
 .duo .shot + .shot {
-  margin-top: 9cqi;
+  margin-top: 15%;
 }
 .duo img {
   aspect-ratio: 780 / 1440;
   object-fit: cover;
   object-position: top;
 }
-
-/* Three languages, side by side: a swipeable row on phones. */
-.trio {
-  --gap: 1rem;
-  display: flex;
-  gap: var(--gap);
-  margin-inline: calc(var(--pad) * -1);
-  padding-inline: var(--pad);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--pad);
-  scrollbar-width: none;
-}
 .trio .shot {
-  flex: 0 0 62cqi;
-  scroll-snap-align: start;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 4%;
   border: 0;
   background: none;
   overflow: visible;
 }
-/* The row scrolls, so each phone carries its own link. They meet in the gaps. */
-.trio .card__cover {
-  inset-inline: calc(var(--gap) / -2);
+.trio .shot:nth-child(2) {
+  margin-top: 9%;
+}
+.trio .shot:nth-child(3) {
+  margin-top: 6%;
 }
 .trio img {
   border: 2px solid color-mix(in srgb, var(--fg) 22%, transparent);
-  border-radius: clamp(0.9rem, 1.6vw, 1.6rem);
+  border-radius: 3cqi;
 }
 .trio figcaption {
-  padding-top: 0.75rem;
+  order: -1;
+  padding-bottom: 0.3rem;
   font-family: var(--display);
   font-weight: 600;
-}
-@container (min-width: 30rem) {
-  .trio {
-    --gap: 2.6cqi;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-  }
-  .trio .shot:nth-child(2) {
-    margin-top: 7cqi;
-  }
-  .trio .shot:nth-child(3) {
-    margin-top: 2.5cqi;
-  }
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
 }
 
-/* A card that takes the whole row turns sideways: words on one side, screens on the other. */
-@container (min-width: 56rem) {
-  .card:not(.card--hotel) .card__in {
-    grid-template-columns: 4fr 8fr;
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas: 'head media' 'copy media' 'foot media';
-    column-gap: 5cqi;
-  }
-  .card:not(.card--hotel) .card__head {
-    grid-area: head;
-  }
-  .card:not(.card--hotel) .card__copy {
-    grid-area: copy;
-  }
-  .card:not(.card--hotel) .card__media {
-    grid-area: media;
-    align-self: center;
-  }
-  .card:not(.card--hotel) .card__foot {
-    grid-area: foot;
-  }
-  .card:not(.card--hotel) .card__name {
-    font-size: 5.2cqi;
-  }
+/* Hotel Ease has more to show. It opens inside the card, so the card never grows. */
+.card__more summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--bar);
+  cursor: pointer;
+  list-style: none;
 }
-
-/* Hotel Ease leads: edge to edge, with its slanted top edge leveling out on scroll. */
-.card--hotel {
-  --pad: var(--gutter);
-  margin-inline: calc(var(--edge) * -1);
-  margin-bottom: calc(clamp(1.5rem, 4vw, 4rem) - var(--gap));
-  border-radius: 0;
+.card__more summary::-webkit-details-marker {
+  display: none;
 }
-.card--hotel .card__in {
-  grid-template-rows: none;
-  padding-block: clamp(3.5rem, 7vw, 7rem) clamp(3rem, 6vw, 5.5rem);
+.card__more summary:hover span {
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
 }
-.card--hotel .card__name {
-  font-size: clamp(3.4rem, 13cqi, 13rem);
+.card__more summary::after {
+  content: '';
+  width: 0.875rem;
+  height: 0.875rem;
+  background:
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+  transition: rotate var(--mid) var(--ease);
+}
+.card__more[open] summary::after {
+  rotate: 45deg;
 }
 .proof {
-  display: grid;
-  gap: 2rem;
-}
-.proof figcaption {
-  padding-top: 0.75rem;
-}
-.proof__facts {
+  position: absolute;
+  z-index: 4;
+  inset: calc(0.375rem + var(--bar)) 0 0;
   display: grid;
   align-content: start;
+  gap: 1.5rem;
+  padding: 1.5rem var(--pad) var(--pad);
+  background: var(--bg);
+  font-family: var(--text);
+  font-weight: 400;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  white-space: normal;
+  overflow-y: auto;
+  scrollbar-color: var(--accent) transparent;
+}
+.proof:focus-visible {
+  outline-offset: -4px;
+}
+/* Nothing behind the open details can take focus. */
+.card:has(.card__more[open]) :is(.card__name, .card__media, .card__copy, .card__foot) {
+  visibility: hidden;
+}
+.proof figcaption {
+  padding-top: 0.6rem;
 }
 .proof__facts > div {
   display: grid;
@@ -459,110 +477,4 @@
   font-size: 1.0625rem;
   line-height: 1.4;
   letter-spacing: 0;
-}
-
-@media (min-width: 40rem) {
-  .work__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .card {
-    grid-column: 1 / -1;
-  }
-  .duo {
-    max-width: 34rem;
-  }
-  .card--hotel .card__media {
-    padding-inline-end: 9cqi;
-    padding-bottom: 4cqi;
-  }
-  .card--hotel .card__media .shot--phone {
-    display: block;
-    position: absolute;
-    z-index: 2;
-    inset-inline-end: 0;
-    bottom: 0;
-    width: 19cqi;
-  }
-  .proof {
-    grid-template-columns: 1fr 1fr;
-  }
-  .proof__facts {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 46rem) and (max-width: 59.99rem) {
-  .card--socheesy,
-  .card--vaubrenne,
-  .card--khal,
-  .card--karim {
-    grid-column: span 1;
-  }
-  [data-show='ecommerce'] .card--vaubrenne,
-  [data-show='websites'] .card--khal {
-    grid-column: 1 / -1;
-  }
-}
-
-@media (min-width: 60rem) {
-  .work__grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-  }
-  .card--socheesy,
-  .card--khal,
-  .card--derma {
-    grid-column: span 7;
-  }
-  .card--vaubrenne,
-  .card--karim,
-  .card--qahwa {
-    grid-column: span 5;
-  }
-  /* Filtered lists leave no gaps: websites run 7 + 5, 12, 7 + 5, and the store stands alone. */
-  [data-show='ecommerce'] .card--vaubrenne,
-  [data-show='websites'] .card--khal {
-    grid-column: 1 / -1;
-  }
-
-  .card--hotel .card__in {
-    grid-template-columns: 60cqi minmax(0, 1fr);
-    grid-template-areas: 'head head' 'media copy' 'media foot' 'proof proof';
-    grid-template-rows: auto 1fr auto auto;
-    gap: 2.5rem 5.5cqi;
-  }
-  .card--hotel .card__head {
-    grid-area: head;
-  }
-  .card--hotel .card__copy {
-    grid-area: copy;
-    align-content: end;
-  }
-  .card--hotel .card__media {
-    grid-area: media;
-    align-self: start;
-    margin-inline-start: calc(var(--pad) * -1);
-    padding-inline-end: 5cqi;
-    padding-bottom: 3.5cqi;
-  }
-  .card--hotel .shot--wide {
-    border-radius: 0;
-    border-start-end-radius: 0.9rem;
-    border-end-end-radius: 0.9rem;
-    border-inline-start: 0;
-  }
-  .card--hotel .card__media .shot--phone {
-    width: 13cqi;
-  }
-  .card--hotel .card__foot {
-    grid-area: foot;
-  }
-  .proof {
-    grid-area: proof;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 3cqi;
-    margin-top: 1.5rem;
-  }
-  .proof__facts {
-    grid-column: auto;
-  }
 }

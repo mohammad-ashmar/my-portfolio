@@ -37,26 +37,32 @@ function pictures() {
 }
 
 /** Fills in the contact address, absolute head URLs, sitemap.xml and robots.txt. */
-function siteData({ email, site, origin }) {
+function siteData({ email, formKey, site, origin }) {
   return {
     name: 'site-data',
     configResolved(config) {
       if (!email) {
-        config.logger.warn('CONTACT_EMAIL is not set: building without the contact form and email links.');
+        config.logger.warn('CONTACT_EMAIL is not set: building without the email links.');
+      }
+      if (!formKey) {
+        config.logger.warn('WEB3FORMS_ACCESS_KEY is not set: the inquiry form is shown, but it says it is not connected and cannot send.');
       }
     },
     transformIndexHtml: {
       order: 'pre',
       handler: (html, { path }) => {
         const url = site + pageUrl(path);
-        const drop = email ? 'no-email' : 'email';
+        // <!--name-->…<!--/name--> stays when the setting exists, <!--no-name-->…<!--/no-name--> when it doesn't.
+        const pick = (text, name, on) =>
+          text
+            .replace(new RegExp(`<!--${on ? 'no-' : ''}${name}-->[\\s\\S]*?<!--/${on ? 'no-' : ''}${name}-->`, 'g'), '')
+            .replace(new RegExp(`<!--/?(no-)?${name}-->`, 'g'), '');
         const canonical = site
           ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">`
           : '';
-        return html
-          .replace(new RegExp(`<!--${drop}-->[\\s\\S]*?<!--/${drop}-->`, 'g'), '')
-          .replace(/<!--\/?(no-)?email-->/g, '')
+        return pick(pick(html, 'email', email), 'form', formKey)
           .replaceAll('%EMAIL%', email)
+          .replaceAll('%FORM_KEY%', formKey)
           .replaceAll('%ORIGIN%', origin)
           .replace('<!--canonical-->', canonical);
       },
@@ -105,6 +111,7 @@ export default defineConfig(({ command, mode }) => {
   const site = trim(env.SITE_URL);
   const data = siteData({
     email: trim(env.CONTACT_EMAIL),
+    formKey: trim(env.WEB3FORMS_ACCESS_KEY),
     site,
     // Social images need an absolute URL; Cloudflare exposes the deploy URL at build time.
     origin: site || trim(env.CF_PAGES_URL),

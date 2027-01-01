@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mohammad Mahdi Ashmar | Web developer in Lebanon, founder of M.ASH</title>
   <meta name="description" content="Mohammad Mahdi Ashmar is a web developer in Lebanon who builds both sides: what people see and the system behind it, in English and Arabic. See seven selected projects.">
-  <meta name="theme-color" content="#BEF84A">
+  <meta name="theme-color" content="#266FEB">
   <meta name="author" content="Mohammad Mahdi Ashmar">
   <!--canonical-->
   <meta property="og:type" content="website">
@@ -223,43 +223,48 @@
       </div>
 
       <div class="work__grid" data-grid data-show="all">
-        <article class="card card--hotel" data-kind="fullstack" data-from="ltr" data-tilt aria-labelledby="p-hotel">
+        <article class="card card--hotel" data-kind="fullstack" data-from="ltr" aria-labelledby="p-hotel">
           <div class="card__in">
             <div class="card__head">
-              <p class="card__cat" data-swap data-ar="تطبيق متكامل">Full-stack application</p>
+              <div class="card__bar">
+                <p class="card__cat" data-swap data-ar="تطبيق متكامل">Full-stack application</p>
+                <details class="card__more">
+                  <summary><span data-swap data-ar="التفاصيل">Details</span></summary>
+                  <section class="proof" tabindex="0" aria-label="Hotel Ease project details" data-ar-label="تفاصيل مشروع Hotel Ease">
+                    <figure>
+                      <div class="shot"><pic name="hotel-d-book" alt="Booking page: three room types are available for three nights, Deluxe is chosen and the summary shows a total of $420" alt-ar="صفحة الحجز: ثلاثة أنواع من الغرف متاحة لثلاث ليالٍ، واختيرت غرفة Deluxe ويظهر المجموع 420 دولاراً" sizes="(min-width: 1152px) 28vw, (min-width: 736px) 43vw, 82vw"></pic></div>
+                      <figcaption data-swap data-ar="يختار الضيف تواريخه ويرى المجموع.">Guests choose their dates and see the total.</figcaption>
+                    </figure>
+                    <figure>
+                      <div class="shot"><pic name="hotel-d-detail" alt="A pending reservation in the staff dashboard, with buttons to edit, confirm, reject or cancel" alt-ar="حجز معلّق في لوحة تحكّم الموظفين، مع أزرار للتعديل والتأكيد والرفض والإلغاء" sizes="(min-width: 1152px) 28vw, (min-width: 736px) 43vw, 82vw"></pic></div>
+                      <figcaption data-swap data-ar="يعدّل الموظف كل طلب أو يؤكّده أو يرفضه.">Staff edit, confirm or reject each request.</figcaption>
+                    </figure>
+                    <dl class="proof__facts">
+                      <div><dt data-swap data-ar="الاختبارات">Tests</dt><dd data-swap data-ar="394 اختباراً آلياً، كلّها ناجحة">394 automated tests, all passing</dd></div>
+                      <div><dt data-swap data-ar="الحالة">Status</dt><dd data-swap data-ar="سُلّم وبانتظار الموافقة النهائية">Submitted and awaiting final approval</dd></div>
+                      <div><dt data-swap data-ar="الوصول">Access</dt><dd data-swap data-ar="نسخة تجريبية محلية لفندق خيالي، غير منشورة على الإنترنت">A local demo for a fictional hotel, not online</dd></div>
+                    </dl>
+                  </section>
+                </details>
+              </div>
               <h3 id="p-hotel" class="card__name" translate="no" lang="en" dir="ltr"><span>Hotel</span> <span>Ease</span></h3>
+            </div>
+            <div class="card__media" data-media>
+              <figure class="shot shot--wide">
+                <pic name="hotel-d-dashboard" alt="Hotel Ease staff dashboard: three online requests waiting for review, room and reservation counts, and today’s arrivals with their room numbers" alt-ar="لوحة تحكّم الموظفين في Hotel Ease: ثلاثة طلبات بانتظار المراجعة، وأعداد الغرف والحجوزات، والوافدون اليوم مع أرقام غرفهم" sizes="(min-width: 1152px) 25vw, (min-width: 736px) 38vw, 75vw"></pic>
+              </figure>
+              <figure class="shot shot--phone" data-depth="-16">
+                <pic name="hotel-m-home" alt="The booking website on a phone, for the fictional demo hotel VERSERA, with a drawing of a hotel room" alt-ar="موقع الحجز على الهاتف لفندق VERSERA الخيالي، مع رسم لغرفة فندق" sizes="(min-width: 1152px) 8vw, (min-width: 736px) 11vw, 23vw"></pic>
+              </figure>
+              <a class="card__cover" href="/hotel-ease/" tabindex="-1" aria-hidden="true" data-cover="Explore" data-ar-cover="استكشف"></a>
             </div>
             <div class="card__copy">
               <p class="card__kind" data-swap data-ar="نظام حجوزات فندقي، المشروع النهائي في معسكر تدريبي للبرمجة">Hotel reservation system, bootcamp capstone</p>
               <p data-swap data-ar="مدخلان، ومجموعة غرف واحدة. موقع للحجز ولوحة تحكّم للموظفين يعملان على نظام خلفي واحد يتحقّق من توفّر الغرف ويحسب السعر ويعيّن الغرفة.">Two front doors, one set of rooms. A booking website and a staff dashboard share a single backend that checks availability, works out the price and assigns the room.</p>
               <p class="card__tech" data-swap data-ar="مبني باستخدام React وTailwind CSS وRedux Toolkit وNode.js وExpress وPrisma وMySQL.">Built with React, Tailwind CSS, Redux Toolkit, Node.js, Express, Prisma and MySQL.</p>
             </div>
-            <div class="card__media" data-media>
-              <figure class="shot shot--wide">
-                <pic name="hotel-d-dashboard" alt="Hotel Ease staff dashboard: three online requests waiting for review, room and reservation counts, and today’s arrivals with their room numbers" alt-ar="لوحة تحكّم الموظفين في Hotel Ease: ثلاثة طلبات بانتظار المراجعة، وأعداد الغرف والحجوزات، والوافدون اليوم مع أرقام غرفهم" sizes="(min-width: 960px) 60vw, 92vw"></pic>
-              </figure>
-              <figure class="shot shot--phone" data-depth="-60">
-                <pic name="hotel-m-home" alt="The booking website on a phone, for the fictional demo hotel VERSERA, with a drawing of a hotel room" alt-ar="موقع الحجز على الهاتف لفندق VERSERA الخيالي، مع رسم لغرفة فندق" sizes="(min-width: 960px) 13vw, 26vw"></pic>
-              </figure>
-              <a class="card__cover" href="/hotel-ease/" tabindex="-1" aria-hidden="true" data-cover="Explore" data-ar-cover="استكشف"></a>
-            </div>
             <div class="card__foot">
               <a class="btn btn--accent" href="/hotel-ease/"><span data-swap data-ar="استكشف Hotel Ease (بالإنكليزية)">Explore Hotel Ease</span></a>
-            </div>
-            <div class="proof">
-              <figure>
-                <div class="shot"><pic name="hotel-d-book" alt="Booking page: three room types are available for three nights, Deluxe is chosen and the summary shows a total of $420" alt-ar="صفحة الحجز: ثلاثة أنواع من الغرف متاحة لثلاث ليالٍ، واختيرت غرفة Deluxe ويظهر المجموع 420 دولاراً" sizes="(min-width: 640px) 30vw, 88vw"></pic></div>
-                <figcaption data-swap data-ar="يختار الضيف تواريخه ويرى المجموع.">Guests choose their dates and see the total.</figcaption>
-              </figure>
-              <figure>
-                <div class="shot"><pic name="hotel-d-detail" alt="A pending reservation in the staff dashboard, with buttons to edit, confirm, reject or cancel" alt-ar="حجز معلّق في لوحة تحكّم الموظفين، مع أزرار للتعديل والتأكيد والرفض والإلغاء" sizes="(min-width: 640px) 30vw, 88vw"></pic></div>
-                <figcaption data-swap data-ar="يعدّل الموظف كل طلب أو يؤكّده أو يرفضه.">Staff edit, confirm or reject each request.</figcaption>
-              </figure>
-              <dl class="proof__facts">
-                <div><dt data-swap data-ar="الاختبارات">Tests</dt><dd data-swap data-ar="394 اختباراً آلياً، كلّها ناجحة">394 automated tests, all passing</dd></div>
-                <div><dt data-swap data-ar="الحالة">Status</dt><dd data-swap data-ar="سُلّم وبانتظار الموافقة النهائية">Submitted and awaiting final approval</dd></div>
-                <div><dt data-swap data-ar="الوصول">Access</dt><dd data-swap data-ar="نسخة تجريبية محلية لفندق خيالي، غير منشورة على الإنترنت">A local demo for a fictional hotel, not online</dd></div>
-              </dl>
             </div>
           </div>
         </article>
@@ -267,55 +272,34 @@
         <article class="card card--socheesy" data-kind="websites" data-from="ltr" aria-labelledby="p-socheesy">
           <div class="card__in">
             <div class="card__head">
-              <p class="card__cat" data-swap data-ar="موقع">Website</p>
+              <div class="card__bar">
+                <p class="card__cat" data-swap data-ar="موقع">Website</p>
+                <div class="axis" role="group" aria-label="SO CHEESY preview language" data-ar-label="لغة معاينة SO CHEESY" dir="ltr" data-axis>
+                  <button type="button" aria-pressed="true" data-lang="en" lang="en">English</button>
+                  <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
+                  <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
+                </div>
+              </div>
               <h3 id="p-socheesy" class="card__name" translate="no" lang="en" dir="ltr"><span>SO CHEESY</span></h3>
+            </div>
+            <div class="card__media" data-media>
+            <figure class="shot shot--wide" data-shot>
+              <div class="shot__view" data-view="en"><pic name="socheesy-d-en" alt="SO CHEESY home page: “Taste that melts.” in chunky dark brown letters on bright yellow, around two hands pulling apart a toasted chicken sandwich with stretching cheese" alt-ar="صفحة SO CHEESY الرئيسية بالإنكليزية: عبارة “Taste that melts.” بحروف بنّية عريضة على أصفر فاقع، حول يدين تفصلان سندويش دجاج محمّصاً تمتدّ منه الجبنة" sizes="(min-width: 1152px) 25vw, (min-width: 736px) 38vw, 75vw"></pic></div>
+              <template><div class="shot__view" data-view="ar"><pic name="socheesy-d-ar" alt="SO CHEESY home page in Arabic: طعم يذوب on either side of the sandwich, with the logo on the right" alt-ar="صفحة SO CHEESY الرئيسية بالعربية: «طعم يذوب» على جانبي السندويش، والشعار إلى اليمين" sizes="(min-width: 1152px) 25vw, (min-width: 736px) 38vw, 75vw"></pic></div></template>
+            </figure>
+            <figure class="shot shot--phone" data-shot data-depth="-16">
+              <div class="shot__view" data-view="en"><pic name="socheesymenu-m-en" alt="SO CHEESY menu on a phone, open on the sandwiches category with photos, prices and add buttons" alt-ar="قائمة SO CHEESY على الهاتف بالإنكليزية، مفتوحة على فئة السندويشات مع الصور والأسعار وأزرار الإضافة" sizes="(min-width: 1152px) 8vw, (min-width: 736px) 11vw, 23vw"></pic></div>
+              <template><div class="shot__view" data-view="ar"><pic name="socheesymenu-m-ar" alt="SO CHEESY menu on a phone in Arabic, open on the sandwiches category" alt-ar="قائمة SO CHEESY على الهاتف بالعربية، مفتوحة على فئة السندويشات" sizes="(min-width: 1152px) 8vw, (min-width: 736px) 11vw, 23vw"></pic></div></template>
+            </figure>
+            <a class="card__cover" href="https://so-cheesy.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a>
             </div>
             <div class="card__copy">
               <p class="card__kind" data-swap data-ar="موقع مطعم مع الطلب عبر واتساب، عربصاليم">Restaurant website with WhatsApp ordering, Arabsalim</p>
               <p data-swap data-ar="«طعم يذوب» يحدّد النبرة: حروف بنّية عريضة على أصفر الجبنة، حول سندويش تمتدّ بين نصفيه الجبنة الذائبة. يملأ الزائر سلّته من عشر فئات في القائمة ويرسل الطلب عبر واتساب، بالعربية أو الإنكليزية. لا دفع إلكترونياً في الموقع، فالحساب مباشرة مع المطعم.">“Taste that melts” sets the tone: chunky dark brown letters on cheese yellow, around a sandwich pulled apart by melting cheese. Visitors fill a cart from ten menu categories and send the order through WhatsApp, in English or Arabic. There is no online payment; they settle with the restaurant directly.</p>
               <p class="card__tech" data-swap data-ar="مبني باستخدام Astro وTypeScript وSupabase.">Built with Astro, TypeScript and Supabase.</p>
             </div>
-            <div class="card__media duet" data-media>
-            <figure class="shot shot--wide" data-shot>
-              <div class="shot__view" data-view="en"><pic name="socheesy-d-en" alt="SO CHEESY home page: “Taste that melts.” in chunky dark brown letters on bright yellow, around two hands pulling apart a toasted chicken sandwich with stretching cheese" alt-ar="صفحة SO CHEESY الرئيسية بالإنكليزية: عبارة “Taste that melts.” بحروف بنّية عريضة على أصفر فاقع، حول يدين تفصلان سندويش دجاج محمّصاً تمتدّ منه الجبنة" sizes="(min-width: 960px) 40vw, (min-width: 640px) 60vw, 88vw"></pic></div>
-              <template><div class="shot__view" data-view="ar"><pic name="socheesy-d-ar" alt="SO CHEESY home page in Arabic: طعم يذوب on either side of the sandwich, with the logo on the right" alt-ar="صفحة SO CHEESY الرئيسية بالعربية: «طعم يذوب» على جانبي السندويش، والشعار إلى اليمين" sizes="(min-width: 960px) 40vw, (min-width: 640px) 60vw, 88vw"></pic></div></template>
-            </figure>
-            <figure class="shot shot--phone" data-shot data-depth="-30">
-              <div class="shot__view" data-view="en"><pic name="socheesymenu-m-en" alt="SO CHEESY menu on a phone, open on the sandwiches category with photos, prices and add buttons" alt-ar="قائمة SO CHEESY على الهاتف بالإنكليزية، مفتوحة على فئة السندويشات مع الصور والأسعار وأزرار الإضافة" sizes="(min-width: 960px) 14vw, 30vw"></pic></div>
-              <template><div class="shot__view" data-view="ar"><pic name="socheesymenu-m-ar" alt="SO CHEESY menu on a phone in Arabic, open on the sandwiches category" alt-ar="قائمة SO CHEESY على الهاتف بالعربية، مفتوحة على فئة السندويشات" sizes="(min-width: 960px) 14vw, 30vw"></pic></div></template>
-            </figure>
-            <a class="card__cover" href="https://so-cheesy.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a>
-            </div>
             <div class="card__foot">
-            <div class="axis" role="group" aria-label="SO CHEESY preview language" data-ar-label="لغة معاينة SO CHEESY" dir="ltr" data-axis>
-              <button type="button" aria-pressed="true" data-lang="en" lang="en">English</button>
-              <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
-              <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
-            </div>
-            <a class="btn btn--accent" href="https://so-cheesy.pages.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع SO CHEESY">Visit SO CHEESY</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card--vaubrenne" data-kind="ecommerce" data-from="ltr" aria-labelledby="p-vaubrenne">
-          <div class="card__in">
-            <div class="card__head">
-              <p class="card__cat" data-swap data-ar="متجر إلكتروني تجريبي">E-commerce demo</p>
-              <h3 id="p-vaubrenne" class="card__name" translate="no" lang="en" dir="ltr"><span>VAUBRENNE</span></h3>
-            </div>
-            <div class="card__copy">
-              <p class="card__kind" data-swap data-ar="متجر مجوهرات خيالي">Fictional jewelry store</p>
-              <p data-swap data-ar="متجر تجريبي لعلامة لا وجود لها. يصفّي الزائر 24 قطعة بحسب المعدن والعيار والحجر والسعر، ويحفظ ما يعجبه ويجرّب السلّة وخطوات إتمام الطلب. لا نظام خلفياً له ولا عمليات دفع حقيقية، ولا شيء فيه معروض للبيع فعلاً.">A demo store for a brand that doesn’t exist. Visitors filter 24 pieces by metal, karat, stone and price, save the ones they like and try the cart and checkout. It has no backend and processes no real payments, and nothing in it is for sale.</p>
-              <p class="card__tech" data-swap data-ar="مبني باستخدام React وReact Router وTypeScript وTailwind CSS.">Built with React, React Router, TypeScript and Tailwind CSS.</p>
-            </div>
-            <div class="card__media" data-media>
-              <figure class="shot shot--wide">
-                <pic name="vaubrenne-d-en" alt="Vaubrenne home page: “The Art of Modern Luxury” on near-black, beside a large gold ring set with a diamond" alt-ar="صفحة Vaubrenne الرئيسية: عبارة “The Art of Modern Luxury” على خلفية داكنة، إلى جانب خاتم ذهبي كبير مرصّع بالألماس" sizes="(min-width: 960px) 34vw, (min-width: 640px) 60vw, 88vw"></pic>
-              </figure>
-            <a class="card__cover" href="https://vaubrenne.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a>
-            </div>
-            <div class="card__foot">
-            <a class="btn btn--accent" href="https://vaubrenne.pages.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع VAUBRENNE">Visit VAUBRENNE</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
+              <a class="btn btn--accent" href="https://so-cheesy.pages.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع SO CHEESY">Visit SO CHEESY</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
             </div>
           </div>
         </article>
@@ -323,32 +307,34 @@
         <article class="card card--karim" data-kind="websites" data-from="rtl" aria-labelledby="p-karim">
           <div class="card__in">
             <div class="card__head">
-              <p class="card__cat" data-swap data-ar="موقع">Website</p>
+              <div class="card__bar">
+                <p class="card__cat" data-swap data-ar="موقع">Website</p>
+                <div class="axis" role="group" aria-label="3nd.karim preview language" data-ar-label="لغة معاينة 3nd.karim" dir="ltr" data-axis>
+                  <button type="button" aria-pressed="true" data-lang="en" lang="en">English</button>
+                  <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
+                  <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
+                </div>
+              </div>
               <h3 id="p-karim" class="card__name" translate="no" lang="en" dir="ltr"><span>3nd.karim</span></h3>
+            </div>
+            <div class="card__media duo" data-media>
+            <figure class="shot shot--phone" data-shot data-depth="-8">
+              <div class="shot__view" data-view="en"><pic name="karim-m-en" alt="3nd.karim on a phone: “Welcome to 3nd Karim” with language and cart buttons" alt-ar="موقع 3nd.karim على الهاتف بالإنكليزية، مع زرّي اللغة والسلّة" sizes="(min-width: 1152px) 11vw, (min-width: 736px) 17vw, 34vw"></pic></div>
+              <template><div class="shot__view" data-view="ar"><pic name="karim-m-ar" alt="3nd.karim on a phone in Arabic" alt-ar="موقع 3nd.karim على الهاتف بالعربية" sizes="(min-width: 1152px) 11vw, (min-width: 736px) 17vw, 34vw"></pic></div></template>
+            </figure>
+            <figure class="shot shot--phone" data-shot data-depth="-20">
+              <div class="shot__view" data-view="en"><pic name="karimmenu-m-en" alt="3nd.karim menu on a phone, with prices and add-to-cart buttons" alt-ar="قائمة 3nd.karim على الهاتف بالإنكليزية، مع الأسعار وأزرار الإضافة إلى السلّة" sizes="(min-width: 1152px) 11vw, (min-width: 736px) 17vw, 34vw"></pic></div>
+              <template><div class="shot__view" data-view="ar"><pic name="karimmenu-m-ar" alt="3nd.karim menu on a phone in Arabic" alt-ar="قائمة 3nd.karim على الهاتف بالعربية" sizes="(min-width: 1152px) 11vw, (min-width: 736px) 17vw, 34vw"></pic></div></template>
+            </figure>
+            <a class="card__cover" href="https://3nd-karim.mashdevs.workers.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a>
             </div>
             <div class="card__copy">
               <p class="card__kind" data-swap data-ar="موقع مطعم لبناني مع الطلب عبر واتساب">Lebanese restaurant website with WhatsApp ordering</p>
               <p data-swap data-ar="قائمة يمكنك الطلب منها. اختر سندويشاً وأضفه إلى السلّة وأرسل الطلب كاملاً عبر واتساب، بالعربية أو الإنكليزية. لا يستقبل الموقع نفسه أي مدفوعات.">A menu you can order from. Pick a sandwich, add it to the cart and send the whole order over WhatsApp, in Arabic or English. The site itself takes no payments.</p>
               <p class="card__tech" data-swap data-ar="مبني باستخدام HTML وCSS وJavaScript.">Built with HTML, CSS and JavaScript.</p>
             </div>
-            <div class="card__media duo" data-media>
-            <figure class="shot shot--phone" data-shot data-depth="-15">
-              <div class="shot__view" data-view="en"><pic name="karim-m-en" alt="3nd.karim on a phone: “Welcome to 3nd Karim” with language and cart buttons" alt-ar="موقع 3nd.karim على الهاتف بالإنكليزية، مع زرّي اللغة والسلّة" sizes="(min-width: 960px) 16vw, 42vw"></pic></div>
-              <template><div class="shot__view" data-view="ar"><pic name="karim-m-ar" alt="3nd.karim on a phone in Arabic" alt-ar="موقع 3nd.karim على الهاتف بالعربية" sizes="(min-width: 960px) 16vw, 42vw"></pic></div></template>
-            </figure>
-            <figure class="shot shot--phone" data-shot data-depth="-40">
-              <div class="shot__view" data-view="en"><pic name="karimmenu-m-en" alt="3nd.karim menu on a phone, with prices and add-to-cart buttons" alt-ar="قائمة 3nd.karim على الهاتف بالإنكليزية، مع الأسعار وأزرار الإضافة إلى السلّة" sizes="(min-width: 960px) 16vw, 42vw"></pic></div>
-              <template><div class="shot__view" data-view="ar"><pic name="karimmenu-m-ar" alt="3nd.karim menu on a phone in Arabic" alt-ar="قائمة 3nd.karim على الهاتف بالعربية" sizes="(min-width: 960px) 16vw, 42vw"></pic></div></template>
-            </figure>
-            <a class="card__cover" href="https://3nd-karim.mashdevs.workers.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a>
-            </div>
             <div class="card__foot">
-            <div class="axis" role="group" aria-label="3nd.karim preview language" data-ar-label="لغة معاينة 3nd.karim" dir="ltr" data-axis>
-              <button type="button" aria-pressed="true" data-lang="en" lang="en">English</button>
-              <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
-              <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
-            </div>
-            <a class="btn btn--accent" href="https://3nd-karim.mashdevs.workers.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع 3nd.karim">Visit 3nd.karim</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
+              <a class="btn btn--accent" href="https://3nd-karim.mashdevs.workers.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع 3nd.karim">Visit 3nd.karim</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
             </div>
           </div>
         </article>
@@ -356,32 +342,34 @@
         <article class="card card--khal" data-kind="websites" data-from="rtl" aria-labelledby="p-khal">
           <div class="card__in">
             <div class="card__head">
-              <p class="card__cat" data-swap data-ar="موقع">Website</p>
+              <div class="card__bar">
+                <p class="card__cat" data-swap data-ar="موقع">Website</p>
+                <div class="axis" role="group" aria-label="AL KHAL preview language" data-ar-label="لغة معاينة AL KHAL" dir="ltr" data-axis data-at="ar">
+                  <button type="button" aria-pressed="false" data-lang="en" lang="en">English</button>
+                  <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
+                  <button type="button" aria-pressed="true" data-lang="ar" lang="ar">العربية</button>
+                </div>
+              </div>
               <h3 id="p-khal" class="card__name" translate="no" lang="en" dir="ltr"><span>AL KHAL</span></h3>
+            </div>
+            <div class="card__media" data-media>
+            <figure class="shot shot--wide" data-shot>
+              <div class="shot__view" data-view="ar"><pic name="khal-d-ar" alt="AL KHAL home page in Arabic: large calligraphy reading ركن المزاج beside a brown arch with the gold logo" alt-ar="صفحة AL KHAL الرئيسية بالعربية: «ركن المزاج» بخطّ كبير إلى جانب قوس بنّي يحمل الشعار الذهبي" sizes="(min-width: 1152px) 25vw, (min-width: 736px) 38vw, 75vw"></pic></div>
+              <template><div class="shot__view" data-view="en"><pic name="khal-d-en" alt="AL KHAL home page in English, with the arch moved to the right" alt-ar="صفحة AL KHAL الرئيسية بالإنكليزية، وقد انتقل القوس إلى اليمين" sizes="(min-width: 1152px) 25vw, (min-width: 736px) 38vw, 75vw"></pic></div></template>
+            </figure>
+            <figure class="shot shot--phone" data-shot data-depth="-16">
+              <div class="shot__view" data-view="ar"><pic name="khal-m-ar" alt="AL KHAL on a phone in Arabic" alt-ar="موقع AL KHAL على الهاتف بالعربية" sizes="(min-width: 1152px) 8vw, (min-width: 736px) 11vw, 23vw"></pic></div>
+              <template><div class="shot__view" data-view="en"><pic name="khal-m-en" alt="AL KHAL on a phone in English" alt-ar="موقع AL KHAL على الهاتف بالإنكليزية" sizes="(min-width: 1152px) 8vw, (min-width: 736px) 11vw, 23vw"></pic></div></template>
+            </figure>
+            <a class="card__cover" href="https://al-khal-cafe.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a>
             </div>
             <div class="card__copy">
               <p class="card__kind" data-swap data-ar="موقع مقهى">Café website</p>
               <p data-swap data-ar="العربية أولاً هنا. يفتتح «ركن المزاج» الصفحة بخطّ ذهبي إلى جانب قوس مدبّب، ويرافق الذهبي والبنّي الصفحة كلّها. تضمّ القائمة 70 صنفاً في 11 فئة، باللغتين.">Arabic comes first here. <span lang="ar" dir="rtl">ركن المزاج</span>, the mood corner, opens on gold calligraphy under a pointed arch, and the same gold and brown carry the whole page. The menu holds 70 items in 11 categories, in both languages.</p>
               <p class="card__tech" data-swap data-ar="مبني باستخدام Astro وTypeScript.">Built with Astro and TypeScript.</p>
             </div>
-            <div class="card__media duet" data-media>
-            <figure class="shot shot--wide" data-shot>
-              <div class="shot__view" data-view="ar"><pic name="khal-d-ar" alt="AL KHAL home page in Arabic: large calligraphy reading ركن المزاج beside a brown arch with the gold logo" alt-ar="صفحة AL KHAL الرئيسية بالعربية: «ركن المزاج» بخطّ كبير إلى جانب قوس بنّي يحمل الشعار الذهبي" sizes="(min-width: 960px) 40vw, (min-width: 640px) 60vw, 88vw"></pic></div>
-              <template><div class="shot__view" data-view="en"><pic name="khal-d-en" alt="AL KHAL home page in English, with the arch moved to the right" alt-ar="صفحة AL KHAL الرئيسية بالإنكليزية، وقد انتقل القوس إلى اليمين" sizes="(min-width: 960px) 40vw, (min-width: 640px) 60vw, 88vw"></pic></div></template>
-            </figure>
-            <figure class="shot shot--phone" data-shot data-depth="-30">
-              <div class="shot__view" data-view="ar"><pic name="khal-m-ar" alt="AL KHAL on a phone in Arabic" alt-ar="موقع AL KHAL على الهاتف بالعربية" sizes="(min-width: 960px) 14vw, 30vw"></pic></div>
-              <template><div class="shot__view" data-view="en"><pic name="khal-m-en" alt="AL KHAL on a phone in English" alt-ar="موقع AL KHAL على الهاتف بالإنكليزية" sizes="(min-width: 960px) 14vw, 30vw"></pic></div></template>
-            </figure>
-            <a class="card__cover" href="https://al-khal-cafe.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a>
-            </div>
             <div class="card__foot">
-            <div class="axis" role="group" aria-label="AL KHAL preview language" data-ar-label="لغة معاينة AL KHAL" dir="ltr" data-axis data-at="ar">
-              <button type="button" aria-pressed="false" data-lang="en" lang="en">English</button>
-              <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
-              <button type="button" aria-pressed="true" data-lang="ar" lang="ar">العربية</button>
-            </div>
-            <a class="btn btn--accent" href="https://al-khal-cafe.pages.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع AL KHAL">Visit AL KHAL</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
+              <a class="btn btn--accent" href="https://al-khal-cafe.pages.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع AL KHAL">Visit AL KHAL</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
             </div>
           </div>
         </article>
@@ -389,21 +377,24 @@
         <article class="card card--derma" data-kind="websites" data-from="ltr" aria-labelledby="p-derma">
           <div class="card__in">
             <div class="card__head">
-              <p class="card__cat" data-swap data-ar="موقع">Website</p>
+              <div class="card__bar">
+                <p class="card__cat" data-swap data-ar="موقع">Website</p>
+              </div>
               <h3 id="p-derma" class="card__name" translate="no" lang="en" dir="ltr"><span>DERMA</span> <span>Beauty</span></h3>
+            </div>
+            <div class="card__media trio" data-media role="group" aria-label="DERMA Beauty in three languages" data-ar-label="DERMA Beauty بثلاث لغات">
+              <figure class="shot" data-depth="-8"><pic name="derma-m-en" alt="DERMA Beauty on a phone in English: “Considered care for skin that still looks like yours.”" alt-ar="موقع DERMA Beauty على الهاتف بالإنكليزية" sizes="(min-width: 1152px) 8vw, (min-width: 736px) 11vw, 23vw"></pic><figcaption lang="en">English</figcaption></figure>
+              <figure class="shot" data-depth="-22"><pic name="derma-m-fr" alt="DERMA Beauty on a phone in French" alt-ar="موقع DERMA Beauty على الهاتف بالفرنسية" sizes="(min-width: 1152px) 8vw, (min-width: 736px) 11vw, 23vw"></pic><figcaption lang="fr">Français</figcaption></figure>
+              <figure class="shot" data-depth="-14"><pic name="derma-m-ar" alt="DERMA Beauty on a phone in Arabic, aligned right to left" alt-ar="موقع DERMA Beauty على الهاتف بالعربية، بمحاذاة من اليمين إلى اليسار" sizes="(min-width: 1152px) 8vw, (min-width: 736px) 11vw, 23vw"></pic><figcaption lang="ar">العربية</figcaption></figure>
+              <a class="card__cover" href="https://dermabeauty.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a>
             </div>
             <div class="card__copy">
               <p class="card__kind" data-swap data-ar="موقع عيادة تجميل، بوانت نوار">Aesthetic clinic website, Pointe-Noire</p>
               <p data-swap data-ar="ثلاث لغات وصوت هادئ واحد. الموقع متاح بالإنكليزية والفرنسية، وبالعربية بتخطيط معكوس بالكامل، ويعرض العلاجات والعروض ويستقبل طلبات المواعيد عبر واتساب.">Three languages, one calm voice. <span lang="fr">Esthétique &amp; Cosmétique</span> is set in English, French and fully mirrored Arabic, with treatments, offers and appointment requests through WhatsApp.</p>
               <p class="card__tech" data-swap data-ar="مبني باستخدام React وTypeScript وGSAP.">Built with React, TypeScript and GSAP.</p>
             </div>
-            <section class="card__media trio" data-media aria-label="DERMA Beauty in three languages" data-ar-label="DERMA Beauty بثلاث لغات" tabindex="0">
-              <figure class="shot" data-depth="-15"><pic name="derma-m-en" alt="DERMA Beauty on a phone in English: “Considered care for skin that still looks like yours.”" alt-ar="موقع DERMA Beauty على الهاتف بالإنكليزية" sizes="(min-width: 960px) 16vw, 56vw"></pic><a class="card__cover" href="https://dermabeauty.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a><figcaption lang="en">English</figcaption></figure>
-              <figure class="shot" data-depth="-45"><pic name="derma-m-fr" alt="DERMA Beauty on a phone in French" alt-ar="موقع DERMA Beauty على الهاتف بالفرنسية" sizes="(min-width: 960px) 16vw, 56vw"></pic><a class="card__cover" href="https://dermabeauty.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a><figcaption lang="fr">Français</figcaption></figure>
-              <figure class="shot" data-depth="-25"><pic name="derma-m-ar" alt="DERMA Beauty on a phone in Arabic, aligned right to left" alt-ar="موقع DERMA Beauty على الهاتف بالعربية، بمحاذاة من اليمين إلى اليسار" sizes="(min-width: 960px) 16vw, 56vw"></pic><a class="card__cover" href="https://dermabeauty.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a><figcaption lang="ar">العربية</figcaption></figure>
-            </section>
             <div class="card__foot">
-            <a class="btn btn--accent" href="https://dermabeauty.pages.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع DERMA Beauty">Visit DERMA Beauty</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
+              <a class="btn btn--accent" href="https://dermabeauty.pages.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع DERMA Beauty">Visit DERMA Beauty</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
             </div>
           </div>
         </article>
@@ -411,32 +402,59 @@
         <article class="card card--qahwa" data-kind="websites" data-from="ltr" aria-labelledby="p-qahwa">
           <div class="card__in">
             <div class="card__head">
-              <p class="card__cat" data-swap data-ar="موقع">Website</p>
+              <div class="card__bar">
+                <p class="card__cat" data-swap data-ar="موقع">Website</p>
+                <div class="axis" role="group" aria-label="QAHWA preview language" data-ar-label="لغة معاينة QAHWA" dir="ltr" data-axis>
+                  <button type="button" aria-pressed="true" data-lang="en" lang="en">English</button>
+                  <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
+                  <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
+                </div>
+              </div>
               <h3 id="p-qahwa" class="card__name" translate="no" lang="en" dir="ltr"><span>QAHWA</span></h3>
+            </div>
+            <div class="card__media" data-media>
+            <figure class="shot shot--wide" data-shot>
+              <div class="shot__view" data-view="en"><pic name="qahwa-d-en" alt="QAHWA home page in English: “More than coffee. A moment to yourself.” beside a latte seen from above" alt-ar="صفحة QAHWA الرئيسية بالإنكليزية، إلى جانب كوب لاتيه من الأعلى" sizes="(min-width: 1152px) 25vw, (min-width: 736px) 38vw, 75vw"></pic></div>
+              <template><div class="shot__view" data-view="ar"><pic name="qahwa-d-ar" alt="QAHWA home page in Arabic, with the latte photograph moved to the left" alt-ar="صفحة QAHWA الرئيسية بالعربية، وقد انتقلت صورة اللاتيه إلى اليسار" sizes="(min-width: 1152px) 25vw, (min-width: 736px) 38vw, 75vw"></pic></div></template>
+            </figure>
+            <figure class="shot shot--phone" data-shot data-depth="-16">
+              <div class="shot__view" data-view="en"><pic name="qahwamenu-m-en" alt="QAHWA menu on a phone, open on the coffee category" alt-ar="قائمة QAHWA على الهاتف بالإنكليزية، مفتوحة على فئة القهوة" sizes="(min-width: 1152px) 8vw, (min-width: 736px) 11vw, 23vw"></pic></div>
+              <template><div class="shot__view" data-view="ar"><pic name="qahwamenu-m-ar" alt="QAHWA menu on a phone in Arabic, open on the coffee category" alt-ar="قائمة QAHWA على الهاتف بالعربية، مفتوحة على فئة القهوة" sizes="(min-width: 1152px) 8vw, (min-width: 736px) 11vw, 23vw"></pic></div></template>
+            </figure>
+            <a class="card__cover" href="https://qahwa-website.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a>
             </div>
             <div class="card__copy">
               <p class="card__kind" data-swap data-ar="موقع مقهى، النبطية">Coffee shop website, Nabatieh</p>
               <p data-swap data-ar="صُمّم كصباح هادئ بين صفحات مجلّة: لون كريمي دافئ وصور واسعة ومساحة خاصة للمشروبات المميّزة. تُفتح القائمة بحسب الفئة، وهي عشر فئات، إلى جانب معرض صور وحساب المقهى على إنستغرام.">Laid out like a slow magazine morning: warm cream, generous photographs and signature drinks given room of their own. The menu opens by category, ten in all, next to a gallery and the shop’s Instagram.</p>
               <p class="card__tech" data-swap data-ar="مبني باستخدام React وTypeScript وTailwind CSS وMotion.">Built with React, TypeScript, Tailwind CSS and Motion.</p>
             </div>
-            <div class="card__media stack" data-media>
-            <figure class="shot shot--wide" data-shot>
-              <div class="shot__view" data-view="en"><pic name="qahwa-d-en" alt="QAHWA home page in English: “More than coffee. A moment to yourself.” beside a latte seen from above" alt-ar="صفحة QAHWA الرئيسية بالإنكليزية، إلى جانب كوب لاتيه من الأعلى" sizes="(min-width: 960px) 34vw, (min-width: 640px) 60vw, 88vw"></pic></div>
-              <template><div class="shot__view" data-view="ar"><pic name="qahwa-d-ar" alt="QAHWA home page in Arabic, with the latte photograph moved to the left" alt-ar="صفحة QAHWA الرئيسية بالعربية، وقد انتقلت صورة اللاتيه إلى اليسار" sizes="(min-width: 960px) 34vw, (min-width: 640px) 60vw, 88vw"></pic></div></template>
-            </figure>
-            <figure class="shot shot--phone" data-shot data-depth="-30">
-              <div class="shot__view" data-view="en"><pic name="qahwamenu-m-en" alt="QAHWA menu on a phone, open on the coffee category" alt-ar="قائمة QAHWA على الهاتف بالإنكليزية، مفتوحة على فئة القهوة" sizes="(min-width: 960px) 14vw, 30vw"></pic></div>
-              <template><div class="shot__view" data-view="ar"><pic name="qahwamenu-m-ar" alt="QAHWA menu on a phone in Arabic, open on the coffee category" alt-ar="قائمة QAHWA على الهاتف بالعربية، مفتوحة على فئة القهوة" sizes="(min-width: 960px) 14vw, 30vw"></pic></div></template>
-            </figure>
-            <a class="card__cover" href="https://qahwa-website.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a>
+            <div class="card__foot">
+              <a class="btn btn--accent" href="https://qahwa-website.pages.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع QAHWA">Visit QAHWA</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--vaubrenne" data-kind="ecommerce" data-from="ltr" aria-labelledby="p-vaubrenne">
+          <div class="card__in">
+            <div class="card__head">
+              <div class="card__bar">
+                <p class="card__cat" data-swap data-ar="متجر إلكتروني تجريبي">E-commerce demo</p>
+              </div>
+              <h3 id="p-vaubrenne" class="card__name" translate="no" lang="en" dir="ltr"><span>VAUBRENNE</span></h3>
+            </div>
+            <div class="card__media solo" data-media>
+              <figure class="shot shot--wide">
+                <pic name="vaubrenne-d-en" alt="Vaubrenne home page: “The Art of Modern Luxury” on near-black, beside a large gold ring set with a diamond" alt-ar="صفحة Vaubrenne الرئيسية: عبارة “The Art of Modern Luxury” على خلفية داكنة، إلى جانب خاتم ذهبي كبير مرصّع بالألماس" sizes="(min-width: 1152px) 25vw, (min-width: 736px) 38vw, 75vw"></pic>
+              </figure>
+            <a class="card__cover" href="https://vaubrenne.pages.dev/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" data-cover="Visit site" data-ar-cover="زيارة الموقع"></a>
+            </div>
+            <div class="card__copy">
+              <p class="card__kind" data-swap data-ar="متجر مجوهرات خيالي">Fictional jewelry store</p>
+              <p data-swap data-ar="متجر تجريبي لعلامة لا وجود لها. يصفّي الزائر 24 قطعة بحسب المعدن والعيار والحجر والسعر، ويحفظ ما يعجبه ويجرّب السلّة وخطوات إتمام الطلب. لا نظام خلفياً له ولا عمليات دفع حقيقية، ولا شيء فيه معروض للبيع فعلاً.">A demo store for a brand that doesn’t exist. Visitors filter 24 pieces by metal, karat, stone and price, save the ones they like and try the cart and checkout. It has no backend and processes no real payments, and nothing in it is for sale.</p>
+              <p class="card__tech" data-swap data-ar="مبني باستخدام React وReact Router وTypeScript وTailwind CSS.">Built with React, React Router, TypeScript and Tailwind CSS.</p>
             </div>
             <div class="card__foot">
-            <div class="axis" role="group" aria-label="QAHWA preview language" data-ar-label="لغة معاينة QAHWA" dir="ltr" data-axis>
-              <button type="button" aria-pressed="true" data-lang="en" lang="en">English</button>
-              <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
-              <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
-            </div>
-            <a class="btn btn--accent" href="https://qahwa-website.pages.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع QAHWA">Visit QAHWA</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
+              <a class="btn btn--accent" href="https://vaubrenne.pages.dev/" target="_blank" rel="noopener"><span data-swap data-ar="زيارة موقع VAUBRENNE">Visit VAUBRENNE</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
             </div>
           </div>
         </article>
@@ -473,154 +491,243 @@
       </div>
     </section>
 
-    <section class="path" id="experience" aria-labelledby="path-title">
+    <section class="path" id="experience" lang="en" dir="ltr" aria-labelledby="path-title" data-path>
       <div class="path__intro">
-        <h2 id="path-title" data-lines>Education &amp; Experience</h2>
-        <p>Studying, training and building, all at the same time.</p>
+        <h2 id="path-title">
+          <span data-drift="-1"><span data-swap data-ar="التعليم">Education &amp;</span></span>
+          <span data-drift="-1.6"><span data-swap data-ar="والخبرة">Experience</span></span>
+        </h2>
+        <p data-swap data-ar="أدرس وأتدرّب وأبني، في الوقت نفسه.">Studying, training and building, all at the same time.</p>
       </div>
 
       <div class="path__group">
-        <h3 class="path__label">Education</h3>
+        <h3 class="path__label"><span data-swap data-ar="التعليم">Education</span></h3>
         <ol class="path__list">
           <li class="entry">
-            <h4 class="entry__name">Lebanese University <span>(LU)</span></h4>
-            <p class="entry__role">Bachelor’s degree in Computer Science</p>
-            <p class="entry__meta">Second-year student</p>
-            <p class="status status--now"><span class="status__axis" aria-hidden="true"><span class="status__knob"></span></span>Currently studying</p>
+            <div class="entry__who">
+              <h4 class="entry__name"><span data-swap data-ar="الجامعة اللبنانية">Lebanese University</span> <span class="entry__short">(LU)</span></h4>
+              <p class="entry__meta" data-swap data-ar="طالب في السنة الثانية">Second-year student</p>
+              <p class="entry__now" data-swap data-ar="أدرس حالياً">Currently studying</p>
+            </div>
+            <span class="entry__line" aria-hidden="true"><span class="entry__knob"></span></span>
+            <div class="entry__what">
+              <p class="entry__role" data-swap data-ar="بكالوريوس في علوم الحاسوب">Bachelor’s degree in Computer Science</p>
+            </div>
           </li>
         </ol>
       </div>
 
       <div class="path__group">
-        <h3 class="path__label">Training</h3>
+        <h3 class="path__label"><span data-swap data-ar="التدريب">Training</span></h3>
         <ol class="path__list">
           <li class="entry">
-            <h4 class="entry__name">SALC</h4>
-            <p class="entry__role">Full-Stack Web Development Bootcamp</p>
-            <dl class="entry__steps">
-              <div>
-                <dt>Coursework</dt>
-                <dd class="status status--done"><span class="status__axis" aria-hidden="true"><span class="status__knob"></span></span>Completed</dd>
-              </div>
-              <div>
-                <dt>Final project</dt>
-                <dd class="status status--wait"><span class="status__axis" aria-hidden="true"><span class="status__knob"></span></span>Awaiting final approval</dd>
-              </div>
-              <div>
-                <dt>Certificate</dt>
-                <dd class="status status--wait"><span class="status__axis" aria-hidden="true"><span class="status__knob"></span></span>Pending final project approval</dd>
-              </div>
-            </dl>
+            <div class="entry__who">
+              <h4 class="entry__name">SALC</h4>
+            </div>
+            <span class="entry__line" aria-hidden="true"><span class="entry__knob entry__knob--wait"></span></span>
+            <div class="entry__what">
+              <p class="entry__role" data-swap data-ar="معسكر تطوير الويب المتكامل">Full-Stack Web Development Bootcamp</p>
+              <dl class="stages">
+                <div class="stage stage--done">
+                  <dt data-swap data-ar="المواد التدريبية">Coursework</dt>
+                  <dd data-swap data-ar="مكتملة">Completed</dd>
+                </div>
+                <div class="stage stage--wait">
+                  <dt data-swap data-ar="المشروع النهائي">Final project</dt>
+                  <dd data-swap data-ar="بانتظار الموافقة النهائية">Awaiting final approval</dd>
+                </div>
+                <div class="stage stage--wait">
+                  <dt data-swap data-ar="الشهادة">Certificate</dt>
+                  <dd data-swap data-ar="بانتظار الموافقة على المشروع النهائي">Pending final project approval</dd>
+                </div>
+              </dl>
+            </div>
             <article class="capstone" aria-labelledby="capstone-title">
-              <p class="capstone__kind">Capstone project, SALC bootcamp</p>
-              <h5 id="capstone-title" class="capstone__name" translate="no">Hotel Ease</h5>
-              <p>A full-stack hotel booking and management platform, built to put the bootcamp’s coursework into practice. A public booking website and a staff dashboard share one backend that owns every business rule. Guests send booking requests and check them with a reference; staff manage guests, rooms and reservations, with rooms assigned automatically.</p>
-              <p class="capstone__tech">Built with React, Tailwind CSS, Redux Toolkit, Express, Prisma and MySQL.</p>
-              <p class="capstone__note">Submitted as the final project and awaiting approval. It runs as a demo for a fictional hotel and is not a public product.</p>
-              <a class="capstone__link" href="/hotel-ease/">Read the Hotel Ease case study</a>
+              <div class="capstone__head">
+                <p class="capstone__kind" data-swap data-ar="المشروع النهائي، معسكر SALC">Capstone project, SALC bootcamp</p>
+                <h5 id="capstone-title" class="capstone__name" translate="no">Hotel Ease</h5>
+              </div>
+              <p class="capstone__text" data-swap data-ar="منصّة متكاملة لحجوزات الفنادق وإدارتها، بنيتها لتطبيق ما تعلّمته في المعسكر. يتشارك موقع الحجز العام ولوحة تحكّم الموظفين نظاماً خلفياً واحداً يتولّى كل قواعد العمل. يرسل الضيوف طلبات الحجز ويتابعونها برقم مرجعي، ويدير الموظفون الضيوف والغرف والحجوزات، مع تعيين الغرف تلقائياً.">A full-stack hotel booking and management platform, built to put the bootcamp’s coursework into practice. A public booking website and a staff dashboard share one backend that owns every business rule. Guests send booking requests and check them with a reference; staff manage guests, rooms and reservations, with rooms assigned automatically.</p>
+              <div class="capstone__side">
+                <p class="capstone__tech" data-swap data-ar="مبني باستخدام React وTailwind CSS وRedux Toolkit وExpress وPrisma وMySQL.">Built with React, Tailwind CSS, Redux Toolkit, Express, Prisma and MySQL.</p>
+                <p class="capstone__note" data-swap data-ar="قُدّم كمشروع نهائي وينتظر الموافقة. يعمل كنسخة تجريبية لفندق خيالي، وليس منتجاً متاحاً للعموم.">Submitted as the final project and awaiting approval. It runs as a demo for a fictional hotel and is not a public product.</p>
+              </div>
+              <a class="capstone__link" href="/hotel-ease/"><span data-swap data-ar="اقرأ دراسة حالة Hotel Ease (بالإنكليزية)">Read the Hotel Ease case study</span></a>
             </article>
           </li>
           <li class="entry">
-            <h4 class="entry__name">SE²</h4>
-            <p class="entry__role">Software Engineering Excellence: Roadmap to Software Engineering</p>
-            <p class="entry__meta">Accelerator track</p>
-            <p class="status status--now"><span class="status__axis" aria-hidden="true"><span class="status__knob"></span></span>Currently enrolled</p>
-            <dl class="entry__facts">
-              <div><dt>Courses</dt><dd>18</dd></div>
-              <div><dt>Learning hours, approx.</dt><dd>92.1</dd></div>
-            </dl>
-            <h5 class="entry__sub">What the roadmap covers</h5>
-            <ul class="entry__topics">
-              <li>Software engineering fundamentals</li>
-              <li>Requirements engineering</li>
-              <li>System architecture and design</li>
-              <li>Frontend planning and UX design</li>
-              <li>Database persistence and Prisma ORM</li>
-              <li>Backend architecture and APIs</li>
-              <li>Next.js API foundations</li>
-              <li>Automation and AI</li>
-              <li>Claude Code</li>
-              <li>GitHub Actions and CI/CD</li>
-              <li>Deployment and DevOps</li>
-            </ul>
+            <div class="entry__who">
+              <h4 class="entry__name">SE²</h4>
+              <p class="entry__meta" data-swap data-ar="المسار المسرّع">Accelerator track</p>
+              <p class="entry__now" data-swap data-ar="مسجّل حالياً">Currently enrolled</p>
+            </div>
+            <span class="entry__line" aria-hidden="true"><span class="entry__knob"></span></span>
+            <div class="entry__what">
+              <p class="entry__role" data-swap data-ar="التميّز في هندسة البرمجيات: خارطة الطريق إلى هندسة البرمجيات">Software Engineering Excellence: Roadmap to Software Engineering</p>
+              <div class="roadmap">
+                <dl class="roadmap__facts">
+                  <div><dt data-swap data-ar="دورة">Courses</dt><dd>18</dd></div>
+                  <div><dt data-swap data-ar="ساعة تعلّم تقريباً">Learning hours, approx.</dt><dd>92.1</dd></div>
+                </dl>
+                <div>
+                  <h5 class="roadmap__title" data-swap data-ar="ما تغطّيه خارطة الطريق">What the roadmap covers</h5>
+                  <ul class="roadmap__topics">
+                    <li data-swap data-ar="أساسيات هندسة البرمجيات">Software engineering fundamentals</li>
+                    <li data-swap data-ar="هندسة المتطلّبات">Requirements engineering</li>
+                    <li data-swap data-ar="معمارية الأنظمة وتصميمها">System architecture and design</li>
+                    <li data-swap data-ar="تخطيط الواجهات وتصميم UX">Frontend planning and UX design</li>
+                    <li data-swap data-ar="حفظ البيانات وPrisma ORM">Database persistence and Prisma ORM</li>
+                    <li data-swap data-ar="معمارية الأنظمة الخلفية وواجهات API">Backend architecture and APIs</li>
+                    <li data-swap data-ar="أساسيات واجهات API في Next.js">Next.js API foundations</li>
+                    <li data-swap data-ar="الأتمتة والذكاء الاصطناعي">Automation and AI</li>
+                    <li>Claude Code</li>
+                    <li data-swap data-ar="GitHub Actions وCI/CD">GitHub Actions and CI/CD</li>
+                    <li data-swap data-ar="النشر وDevOps">Deployment and DevOps</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
           </li>
         </ol>
       </div>
 
       <div class="path__group">
-        <h3 class="path__label">Experience</h3>
+        <h3 class="path__label"><span data-swap data-ar="الخبرة">Experience</span></h3>
         <ol class="path__list">
           <li class="entry">
-            <h4 class="entry__name" translate="no">M.ASH</h4>
-            <p class="entry__role">Founder &amp; Web Developer</p>
-            <p class="entry__meta">Freelance web development · Since October 2026</p>
-            <p class="status status--now"><span class="status__axis" aria-hidden="true"><span class="status__knob"></span></span>Currently working</p>
-            <p class="entry__text">Building modern, responsive, and professional websites for businesses, focusing on user experience, performance, and strong digital identities.</p>
+            <div class="entry__who">
+              <h4 class="entry__name" translate="no">M.ASH</h4>
+              <p class="entry__meta" data-swap data-ar="تطوير ويب مستقل · منذ تشرين الأول 2026">Freelance web development · Since October 2026</p>
+              <p class="entry__now" data-swap data-ar="أعمل حالياً">Currently working</p>
+            </div>
+            <span class="entry__line" aria-hidden="true"><span class="entry__knob"></span></span>
+            <div class="entry__what">
+              <p class="entry__role" data-swap data-ar="مؤسّس ومطوّر ويب">Founder &amp; Web Developer</p>
+              <p class="entry__text" data-swap data-ar="أبني مواقع عصرية ومتجاوبة واحترافية للأعمال، مع التركيز على تجربة المستخدم والأداء والهوية الرقمية القوية.">Building modern, responsive, and professional websites for businesses, focusing on user experience, performance, and strong digital identities.</p>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title" class="contact__title">
-        <span data-drift="-1">Tell me about</span>
-        <span data-drift="1">your business.</span>
-      </h2>
-      <!--email-->
-      <form class="form" data-form data-to="%EMAIL%" novalidate>
-        <div class="field">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error">
-          <p class="field__error" id="name-error"></p>
+    <section class="contact" id="contact" lang="en" dir="ltr" aria-labelledby="contact-title" data-contact>
+      <div class="marker" aria-hidden="true">
+        <span class="marker__from"><span data-swap data-ar="التعليم والخبرة">Education &amp; Experience</span></span>
+        <span class="marker__to"><span class="marker__tab"><span data-swap data-ar="تواصل">Contact</span></span></span>
+      </div>
+
+      <div class="contact__intro">
+        <h2 id="contact-title" class="contact__title"><span class="contact__line" data-swap data-ar="ابدأ مشروعك">Start a project</span></h2>
+        <div class="contact__aside">
+          <p class="contact__lead" data-swap data-ar="أربع إجابات قصيرة تصلني مباشرة، وأردّ عليك عبر البريد الإلكتروني.">Four short answers, sent straight to my inbox. I’ll reply by email.</p>
+          <div class="axis axis--contact" role="group" aria-label="Contact section language" data-ar-label="لغة قسم التواصل" dir="ltr" data-contact-axis>
+            <button type="button" aria-pressed="true" data-lang="en" lang="en">English</button>
+            <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
+            <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
+          </div>
         </div>
-        <div class="field">
-          <label for="business">Business or project <span>(optional)</span></label>
-          <input id="business" name="business" type="text" autocomplete="organization">
+      </div>
+
+      <div class="contact__body">
+        <form class="inquiry" method="post" action="https://api.web3forms.com/submit" aria-labelledby="contact-title" data-inquiry>
+          <!--form-->
+          <input type="hidden" name="access_key" value="%FORM_KEY%">
+          <!--/form-->
+          <!--no-form-->
+          <p class="inquiry__unset" data-swap data-ar="هذا النموذج غير موصول بعد، فلا يمكن إرسال ما تكتبه هنا.">This form isn’t connected yet, so nothing you write here can be sent.</p>
+          <!--/no-form-->
+          <input class="inquiry__trap" type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" aria-label="Leave this empty">
+
+          <div class="field field--type" role="radiogroup" aria-labelledby="inquiry-type" aria-required="true" aria-describedby="inquiry-type-error" data-field="type">
+            <p class="field__label" id="inquiry-type" data-swap data-ar="نوع المشروع">Project type</p>
+            <div class="types">
+              <label class="type"><input type="radio" name="type" value="Business Website" required data-prompt="What your business does, who your customers are, and what they should find or do on the website." data-prompt-ar="ما الذي يقدّمه نشاطك، ومن هم عملاؤك، وما الذي يجب أن يجدوه أو يفعلوه في الموقع."><span data-swap data-ar="موقع لنشاط تجاري">Business website</span></label>
+              <label class="type"><input type="radio" name="type" value="E-commerce Website" required data-prompt="What you sell, roughly how many products, and how customers should order and receive them." data-prompt-ar="ماذا تبيع، وكم عدد المنتجات تقريباً، وكيف يطلبها العملاء ويستلمونها."><span data-swap data-ar="متجر إلكتروني">E-commerce website</span></label>
+              <label class="type"><input type="radio" name="type" value="Web Application" required data-prompt="Who will use it, what they need to get done, and how you manage this today." data-prompt-ar="من سيستخدمه، وما الذي يحتاجون إلى إنجازه، وكيف تديرون هذا العمل اليوم."><span data-swap data-ar="تطبيق ويب">Web application</span></label>
+              <label class="type"><input type="radio" name="type" value="Landing Page" required data-prompt="What you are promoting, who it is for, and the one thing visitors should do." data-prompt-ar="ما الذي تروّج له، ولمن، وما الخطوة الواحدة التي تريد من الزائر اتخاذها."><span data-swap data-ar="صفحة هبوط">Landing page</span></label>
+              <label class="type"><input type="radio" name="type" value="Website Redesign" required data-prompt="The address of your current website, what isn’t working, and what should stay." data-prompt-ar="عنوان موقعك الحالي، وما الذي لا يعمل جيداً فيه، وما الذي يجب أن يبقى."><span data-swap data-ar="إعادة تصميم موقع">Website redesign</span></label>
+              <label class="type"><input type="radio" name="type" value="Other" required data-prompt="What you have in mind, who it is for, and what would make it a success." data-prompt-ar="ما الذي تفكّر فيه، ولمن، وما الذي يجعله ناجحاً في نظرك."><span data-swap data-ar="غير ذلك">Other</span></label>
+            </div>
+            <p class="field__error" id="inquiry-type-error"></p>
+          </div>
+
+          <div class="field field--message">
+            <label class="field__label" for="inquiry-message" data-swap data-ar="وصف المشروع">Project description</label>
+            <textarea id="inquiry-message" name="message" rows="7" maxlength="4000" required placeholder="What you want to build, who it is for, and anything you already have, such as a logo, content or a website you like." data-prompt="What you want to build, who it is for, and anything you already have, such as a logo, content or a website you like." data-prompt-ar="ما الذي تريد بناءه، ولمن، وما هو جاهز لديك، مثل الشعار أو المحتوى أو موقع يعجبك." aria-describedby="inquiry-message-error" data-field="message"></textarea>
+            <p class="field__error" id="inquiry-message-error"></p>
+          </div>
+
+          <div class="inquiry__rest">
+            <div class="inquiry__who">
+              <div class="field">
+                <label class="field__label" for="inquiry-name" data-swap data-ar="الاسم الكامل">Full name</label>
+                <input id="inquiry-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="inquiry-name-error" data-field="name">
+                <p class="field__error" id="inquiry-name-error"></p>
+              </div>
+              <div class="field">
+                <label class="field__label" for="inquiry-email" data-swap data-ar="البريد الإلكتروني">Email address</label>
+                <input id="inquiry-email" name="email" type="email" dir="ltr" autocomplete="email" maxlength="254" required aria-describedby="inquiry-email-error" data-field="email">
+                <p class="field__error" id="inquiry-email-error"></p>
+              </div>
+            </div>
+            <div class="inquiry__send">
+              <!--form-->
+              <div class="inquiry__captcha">
+                <div data-captcha><p class="inquiry__note" data-swap data-ar="يظهر هنا تحقّق قصير عندما تبدأ.">A short spam check appears here once you start.</p></div>
+                <p class="field__error" id="inquiry-captcha-error"></p>
+              </div>
+              <!--/form-->
+              <button class="btn btn--solid" type="submit"><span class="inquiry__idle" data-swap data-ar="أرسل الطلب">Send inquiry</span><span class="inquiry__sending" data-swap data-ar="جارٍ الإرسال…">Sending…</span></button>
+            </div>
+            <p class="inquiry__status" role="status" data-inquiry-status></p>
+            <p class="inquiry__note" data-swap data-ar="يُرسل عبر <bdi>Web3Forms</bdi> التي تحتفظ بنسخة منه. لا أستخدم بياناتك إلا للردّ عليك.">Sent through Web3Forms, which keeps a copy. I only use your details to reply.</p>
+          </div>
+        </form>
+
+        <div class="inquiry__done" hidden data-inquiry-done>
+          <h3 tabindex="-1" data-swap data-ar="أُرسل طلبك.">Your inquiry was sent.</h3>
+          <p><span data-swap data-ar="شكراً لك. سأردّ على">Thank you. I’ll reply to</span> <bdi dir="ltr" translate="no" data-inquiry-to></bdi></p>
+          <button class="btn" type="button"><span data-swap data-ar="أرسل طلباً آخر">Send another inquiry</span></button>
         </div>
-        <div class="field">
-          <label for="message">What do you need?</label>
-          <textarea id="message" name="message" rows="4" required aria-describedby="message-error"></textarea>
-          <p class="field__error" id="message-error"></p>
+        <noscript><p class="inquiry__unset">This form needs JavaScript. You can reach me through the links here instead.</p></noscript>
+
+        <div class="contact__else">
+          <!--email-->
+          <p data-swap data-ar="أو راسلني مباشرة">Prefer email?</p>
+          <a href="mailto:%EMAIL%"><bdi dir="ltr" translate="no">%EMAIL%</bdi></a>
+          <!--/email-->
+          <ul>
+            <li><a href="https://www.instagram.com/mash_.dev/" target="_blank" rel="noopener me"><span data-swap data-ar="إنستغرام">Instagram</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a></li>
+            <li><a href="https://github.com/mohammad-ashmar" target="_blank" rel="noopener me"><span translate="no">GitHub</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a></li>
+            <li><a href="https://mash-dev.mashdevs.workers.dev/" target="_blank" rel="noopener"><bdi translate="no">M.ASH</bdi><span data-swap data-ar="، استوديو الويب الخاص بي">, my web studio</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a></li>
+          </ul>
         </div>
-        <button class="btn btn--solid" type="submit"><span>Write the email</span></button>
-        <p class="form__note">This opens your email app with the message ready to send. Nothing is stored here.</p>
-        <div class="form__status" data-status>
-          <p role="status"></p>
-          <button class="btn" type="button" hidden data-copy-draft><span>Copy the message</span></button>
-        </div>
-      </form>
-      <!--/email-->
-      <!--no-email-->
-      <p class="contact__lead">Message me on Instagram with what you do and what you need.</p>
-      <!--/no-email-->
-      <div class="contact__direct">
-        <!--email-->
-        <p>Or write to me directly</p>
-        <a class="contact__mail" href="mailto:%EMAIL%">%EMAIL%</a>
-        <button class="btn" type="button" data-copy="%EMAIL%"><span aria-live="polite">Copy address</span></button>
-        <!--/email-->
-        <ul>
-          <li><a href="https://www.instagram.com/mash_.dev/" target="_blank" rel="noopener me">Instagram<span class="sr"> (opens in a new tab)</span></a></li>
-          <li><a href="https://github.com/mohammad-ashmar" target="_blank" rel="noopener me">GitHub<span class="sr"> (opens in a new tab)</span></a></li>
-          <li><a href="https://mash-dev.mashdevs.workers.dev/" target="_blank" rel="noopener">M.ASH studio<span class="sr"> (opens in a new tab)</span></a></li>
-        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <p class="foot__name" translate="no">Mohammad Mahdi Ashmar</p>
-    <p>Founder and web developer, M.ASH. South Lebanon.</p>
-    <nav aria-label="Footer">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#experience">Experience</a>
-      <a href="#contact">Contact</a>
-      <a href="#home">Back to top</a>
-    </nav>
-    <p class="foot__legal">© 2026 Mohammad Mahdi Ashmar</p>
-    <a class="foot__credit" href="https://mash-dev.mashdevs.workers.dev/" target="_blank" rel="noopener">Website by <bdi translate="no">M.ASH</bdi><span class="sr"> (opens in a new tab)</span></a>
+  <footer class="foot" lang="en" dir="ltr" data-foot>
+    <p class="foot__line" data-swap data-ar="كلّ موقع أبنيه أضع اسمي عليه بثقة.">Every website I build is one I’d put my name to.</p>
+    <p class="foot__name" translate="no" data-swap data-ar="محمد مهدي أشمر">Mohammad Mahdi Ashmar</p>
+    <div class="foot__links">
+      <p class="foot__who" data-swap data-ar="مؤسّس M.ASH ومطوّر ويب. جنوب لبنان.">Founder and web developer, M.ASH. South Lebanon.</p>
+      <nav aria-label="Footer" data-ar-label="روابط أسفل الصفحة">
+        <a href="#about"><span data-swap data-ar="نبذة عنّي">About</span></a>
+        <a href="#work"><span data-swap data-ar="أعمالي">Work</span></a>
+        <a href="#services"><span data-swap data-ar="الخدمات">Services</span></a>
+        <a href="#experience"><span data-swap data-ar="الخبرة">Experience</span></a>
+        <a href="#contact"><span data-swap data-ar="تواصل">Contact</span></a>
+      </nav>
+      <ul class="foot__social" aria-label="Social profiles" data-ar-label="حساباتي">
+        <li><a href="https://www.instagram.com/mash_.dev/" target="_blank" rel="noopener me"><span data-swap data-ar="إنستغرام">Instagram</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a></li>
+        <li><a href="https://github.com/mohammad-ashmar" target="_blank" rel="noopener me"><span translate="no">GitHub</span><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a></li>
+      </ul>
+    </div>
+    <div class="foot__top"><a href="#home"><span data-swap data-ar="إلى الأعلى">Back to top</span></a></div>
+    <div class="foot__end">
+      <p class="foot__legal" data-swap data-ar="© 2026 محمد مهدي أشمر">© 2026 Mohammad Mahdi Ashmar</p>
+      <a class="foot__credit" href="https://mash-dev.mashdevs.workers.dev/" target="_blank" rel="noopener"><span data-swap data-ar="تصميم وتنفيذ">Website by</span> <bdi translate="no">M.ASH</bdi><span class="sr" data-swap data-ar=" (يفتح في نافذة جديدة)"> (opens in a new tab)</span></a>
+    </div>
   </footer>
 
   <span class="pointer" aria-hidden="true" data-pointer>Visit site</span>

@@ -38,12 +38,15 @@
 }
 
 :root {
-  --lime: #bef84a;
-  --ink: #0d0f17;
-  --paper: #f3f6ef;
-  --violet: #5b21b6;
-  --ink-soft: #4a4f5c;
-  --on-ink-soft: #b4b9c4;
+  /* One blue in three strengths, so it reads on everything: a surface under white text,
+     text and marks on the ink, text and marks on white. */
+  --cobalt: #266feb;
+  --cobalt-light: #6ba4ff;
+  --cobalt-deep: #1b5bcb;
+  --ink: #171b2e;
+  --paper: #ffffff;
+  --ink-soft: #4a4d5c;
+  --on-ink-soft: #bebfc4;
 
   --display: Kufam, 'Kufam Fallback', sans-serif;
   --text: Hanken, Kufam, 'Hanken Fallback', sans-serif;
@@ -57,7 +60,7 @@
   --fast: 0.2s;
   --mid: 0.45s;
 
-  --focus: var(--violet);
+  --focus: var(--cobalt-deep);
   interpolate-size: allow-keywords;
 }
 
@@ -90,7 +93,7 @@ body {
   background: var(--paper);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
-  -webkit-tap-highlight-color: rgb(91 33 182 / 0.2);
+  -webkit-tap-highlight-color: rgb(38 111 235 / 0.22);
 }
 @media (min-width: 60rem) {
   body {
@@ -99,7 +102,7 @@ body {
 }
 
 ::selection {
-  background: var(--violet);
+  background: var(--cobalt-deep);
   color: #fff;
 }
 
@@ -176,7 +179,7 @@ main:focus {
   inset: 0.75rem auto auto 0.75rem;
   padding: 0.75rem 1.25rem;
   background: var(--ink);
-  color: var(--lime);
+  color: var(--cobalt-light);
   border-radius: var(--radius);
   transform: translateY(-200%);
 }
@@ -187,7 +190,7 @@ main:focus {
 /* Buttons fill along the reading direction. */
 .btn {
   --fill: var(--ink);
-  --over: var(--lime);
+  --over: var(--cobalt-light);
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -223,11 +226,11 @@ main:focus {
   scale: 0.98;
 }
 .btn--solid {
-  --fill: var(--violet);
+  --fill: var(--cobalt-deep);
   --over: #fff;
   background: var(--ink);
   border-color: var(--ink);
-  color: var(--lime);
+  color: var(--cobalt-light);
 }
 .btn--accent {
   --fill: var(--hover, var(--fg));
@@ -402,7 +405,7 @@ main:focus {
 .menu__close {
   min-height: 2.75rem;
   padding: 0 1.125rem;
-  border: 2px solid var(--ink);
+  border: 2px solid currentColor;
   border-radius: var(--radius);
   background: transparent;
   font-family: var(--display);
@@ -437,8 +440,8 @@ html:not(.js) .top {
   padding: 0.5rem var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
   border: 0;
   background: var(--ink);
-  color: var(--lime);
-  --focus: var(--lime);
+  color: var(--cobalt-light);
+  --focus: var(--cobalt-light);
   overscroll-behavior: contain;
   clip-path: inset(0 0 0 100%);
   transition:
@@ -497,15 +500,17 @@ html:not(.js) .top {
   left: 0;
   padding: 0.7rem 1.1rem;
   border-radius: var(--radius);
-  background: var(--lime);
-  color: var(--ink);
+  background: var(--cobalt);
+  color: var(--paper);
   font: 600 1rem/1 var(--display);
   pointer-events: none;
   visibility: hidden;
 }
 
 .lost {
-  background: var(--lime);
+  --focus: var(--paper);
+  background: var(--cobalt);
+  color: var(--paper);
 }
 .lost main {
   display: grid;
