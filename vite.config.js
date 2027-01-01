@@ -8,9 +8,9 @@ const PAGES = ['/', '/hotel-ease/'];
 const pageUrl = (path) => path.replace(/index\.html$/, '');
 const trim = (url = '') => url.trim().replace(/\/+$/, '');
 
-/** Expands <pic name alt sizes [eager]></pic> into a responsive <picture>. */
+/** Expands <pic name alt [alt-ar] sizes [eager]></pic> into a responsive <picture>. */
 function pictures() {
-  const attr = (s, n) => s.match(new RegExp(`\\b${n}="([^"]*)"`))?.[1];
+  const attr = (s, n) => s.match(new RegExp(`(?:^|\\s)${n}="([^"]*)"`))?.[1];
   return {
     name: 'pictures',
     transformIndexHtml: {
@@ -22,13 +22,14 @@ function pictures() {
           if (!img) throw new Error(`Unknown image "${name}"`);
           const sizes = attr(a, 'sizes') || '100vw';
           const set = (ext) => img.widths.map((w) => `/img/${name}-${w}.${ext} ${w}w`).join(', ');
+          const ar = attr(a, 'alt-ar');
           const load = /\beager\b/.test(a)
             ? 'fetchpriority="high"'
             : 'loading="lazy" decoding="async"';
           return (
             `<picture><source type="image/avif" srcset="${set('avif')}" sizes="${sizes}">` +
             `<img src="/img/${name}-${img.widths.at(-1)}.webp" srcset="${set('webp')}" sizes="${sizes}" ` +
-            `width="${img.w}" height="${img.h}" alt="${attr(a, 'alt') ?? ''}" ${load}></picture>`
+            `width="${img.w}" height="${img.h}" alt="${attr(a, 'alt') ?? ''}"${ar ? ` data-ar-alt="${ar}"` : ''} ${load}></picture>`
           );
         }),
     },

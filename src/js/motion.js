@@ -20,7 +20,10 @@ function heroExit() {
 function drift() {
   for (const line of document.querySelectorAll('[data-drift]')) {
     gsap.from(line, {
-      x: () => -Number(line.dataset.drift) * innerWidth * 0.12,
+      x: () => {
+        const side = line.closest('[dir]').dir === 'rtl' ? 1 : -1;
+        return side * Number(line.dataset.drift) * innerWidth * 0.12;
+      },
       ease: 'none',
       scrollTrigger: {
         trigger: line.parentElement,
@@ -52,19 +55,17 @@ export function headings() {
   }
 }
 
-/** Sheets enter tilted toward their reading direction and level out. */
-function tilt(sheet) {
-  const rtl = sheet.dataset.sheet === 'rtl';
-  const edge = (px) =>
-    `polygon(0px ${rtl ? 0 : px}px, 100% ${rtl ? px : 0}px, 100% 100%, 0px 100%)`;
+/** The leading card enters tilted toward the reading direction and levels out. */
+function tilt(card) {
+  const edge = (px) => `polygon(0px ${px}px, 100% 0px, 100% 100%, 0px 100%)`;
   gsap.fromTo(
-    sheet,
+    card,
     { clipPath: () => edge(gsap.utils.clamp(28, 88, innerWidth * 0.05)) },
     {
       clipPath: edge(0),
       ease: 'none',
       scrollTrigger: {
-        trigger: sheet,
+        trigger: card,
         start: 'top bottom',
         end: 'top 15%',
         scrub: true,
@@ -76,12 +77,12 @@ function tilt(sheet) {
 
 /** Name, then screens: both wipe in from the side the project is read from. */
 function reveal(article) {
-  const rtl = (article.dataset.sheet || article.parentElement.dataset.sheet) === 'rtl';
+  const rtl = article.dataset.from === 'rtl';
   const closed = rtl ? 'inset(-10% -5% -20% 105%)' : 'inset(-10% 105% -20% -5%)';
   const open = 'inset(-10% -5% -20% -5%)';
 
   gsap.fromTo(
-    article.querySelectorAll('.sheet__name span'),
+    article.querySelectorAll('.card__name span'),
     { clipPath: closed, x: rtl ? 120 : -120 },
     {
       clipPath: open,
@@ -93,7 +94,7 @@ function reveal(article) {
     },
   );
   gsap.fromTo(
-    article.querySelectorAll('.shot'),
+    article.querySelectorAll('[data-media] .shot'),
     { clipPath: closed },
     {
       clipPath: open,
@@ -181,7 +182,8 @@ function pointer() {
 
   const stops = [...document.querySelectorAll('[data-cover]')].map((cover) => {
     const enter = (e) => {
-      label.textContent = cover.dataset.cover || 'Visit site';
+      label.textContent = cover.dataset.cover;
+      label.lang = cover.closest('[lang]').lang;
       x(e.clientX, e.clientX);
       y(e.clientY, e.clientY);
       toggle(true);
@@ -210,7 +212,7 @@ export async function initMotion() {
   const parts = [
     [MOVES, heroExit],
     [MOVES, drift],
-    ...[...document.querySelectorAll('[data-sheet]')].map((el) => [MOVES, () => tilt(el)]),
+    ...[...document.querySelectorAll('[data-tilt]')].map((el) => [MOVES, () => tilt(el)]),
     ...[...document.querySelectorAll('.work article')].map((el) => [MOVES, () => reveal(el)]),
     [MOVES, headings],
     [MOVES, photo],

@@ -38,6 +38,8 @@ Both are read at build time. Copy `.env.example` to `.env` for local use.
 - `index.html`: all the content. `<pic name="…">` expands to a responsive `<picture>` at build time.
 - `hotel-ease/index.html`: the Hotel Ease case study. Its styles are in `src/css/case.css` and its script in `src/js/case.js`. A new page also goes into `PAGES` and `input` in `vite.config.js`.
 - `src/css/`: `base` (tokens, buttons, the language switch), `hero`, `work`, `sections`.
+- The Work section in `index.html`: each card has `data-kind` (`websites`, `fullstack` or `ecommerce`), which `src/js/filter.js` filters by. After adding a project, update the counts on the filter buttons.
+- Arabic in the Work section sits beside the English: `data-ar` for text (on elements with `data-swap`), `alt-ar` on `<pic>`, `data-ar-label` for labels.
 - `src/js/intro.js`, `menu.js`, `contact.js`: needed on the first screen.
 - `src/js/scroll.js`: loaded right after, with the scroll motion and language switching.
 - `src/images.json`: sizes of the files in `public/img/`.
