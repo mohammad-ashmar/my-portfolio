@@ -366,6 +366,15 @@
   font: 800 clamp(2rem, 8vw, 3.5rem) / 1 var(--display);
   letter-spacing: -0.04em;
 }
+.capstone__link {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  min-height: 2.75rem;
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--lime);
+}
 .capstone p:not([class]) {
   color: var(--on-ink-soft);
 }
@@ -590,6 +599,23 @@
 }
 .foot__legal {
   color: var(--on-ink-soft);
+}
+.foot__credit {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.35em;
+  min-height: 2.75rem;
+  font-size: 1rem;
+  text-decoration-color: transparent;
+  transition: text-decoration-color var(--fast);
+}
+.foot__credit bdi {
+  font-family: var(--display);
+  font-weight: 700;
+}
+.foot__credit:hover {
+  text-decoration-color: currentColor;
 }
 @media (min-width: 60rem) {
   .foot {

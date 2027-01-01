@@ -1,6 +1,6 @@
 # Mohammad Mahdi Ashmar: portfolio
 
-A static, single-page portfolio. HTML, CSS and JavaScript, animated with GSAP and built with Vite.
+A static portfolio: one main page and a case study for Hotel Ease. HTML, CSS and JavaScript, animated with GSAP and built with Vite.
 
 ## Run it
 
@@ -36,6 +36,7 @@ Both are read at build time. Copy `.env.example` to `.env` for local use.
 ## Where things are
 
 - `index.html`: all the content. `<pic name="…">` expands to a responsive `<picture>` at build time.
+- `hotel-ease/index.html`: the Hotel Ease case study. Its styles are in `src/css/case.css` and its script in `src/js/case.js`. A new page also goes into `PAGES` and `input` in `vite.config.js`.
 - `src/css/`: `base` (tokens, buttons, the language switch), `hero`, `work`, `sections`.
 - `src/js/intro.js`, `menu.js`, `contact.js`: needed on the first screen.
 - `src/js/scroll.js`: loaded right after, with the scroll motion and language switching.

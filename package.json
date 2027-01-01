@@ -11,7 +11,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "check:html": "html-validate dist/index.html dist/404.html",
+    "check:html": "html-validate dist/index.html dist/hotel-ease/index.html dist/404.html",
     "check": "npm run lint && npm run build && npm run check:html"
   },
   "dependencies": {

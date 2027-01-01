@@ -1,10 +1,10 @@
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-export function initNavigation() {
+/** Gone while reading down, back on the first scroll up. */
+export function initHeader() {
   const top = document.querySelector('[data-top]');
   const hero = document.querySelector('[data-hero]');
 
-  // Gone while reading down, back on the first scroll up.
   ScrollTrigger.create({
     start: 0,
     end: 'max',
@@ -15,6 +15,11 @@ export function initNavigation() {
     },
   });
   top.addEventListener('focusin', () => top.classList.remove('is-away'));
+  return top;
+}
+
+export function initNavigation() {
+  const top = initHeader();
 
   for (const link of top.querySelectorAll('.top__nav a')) {
     ScrollTrigger.create({

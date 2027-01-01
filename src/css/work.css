@@ -428,3 +428,67 @@
     align-self: start;
   }
 }
+
+/* Hotel Ease: the front desk's deep green and mint. Media on the left, so it answers
+   SO CHEESY above it. Amber, the app's own "pending" color, only shows on hover. */
+.sheet--hotel {
+  --bg: #123a30;
+  --fg: #e6f2ea;
+  --accent: #bfe6d5;
+  --on-accent: #123a30;
+  --hover: #f2c67f;
+  --on-hover: #123a30;
+  padding-bottom: 4.5rem;
+}
+.sheet--hotel .sheet__name {
+  color: var(--accent);
+}
+.sheet--socheesy:has(+ .sheet) {
+  padding-bottom: calc(4.5rem + var(--tilt));
+}
+@media (min-width: 40rem) {
+  .sheet--hotel .sheet__foot {
+    justify-items: start;
+  }
+}
+@media (min-width: 60rem) {
+  .sheet--socheesy:has(+ .sheet) {
+    padding-bottom: calc(clamp(4rem, 7vw, 7rem) + var(--tilt));
+  }
+  .sheet--hotel {
+    grid-template-columns: 60vw minmax(0, 1fr);
+    grid-template-areas: 'name name' 'media copy' 'media foot';
+    gap: 2.5rem 9vw;
+    padding-bottom: clamp(4rem, 7vw, 7rem);
+  }
+  .sheet--hotel .sheet__head {
+    display: contents;
+  }
+  .sheet--hotel .sheet__name {
+    grid-area: name;
+  }
+  .sheet--hotel .sheet__copy {
+    grid-area: copy;
+    align-self: end;
+  }
+  .sheet--hotel .sheet__media {
+    grid-area: media;
+    padding-bottom: 5vw;
+    margin-inline-start: calc(var(--gutter) * -1);
+  }
+  .sheet--hotel .shot--wide {
+    width: 100%;
+    margin: 0;
+    border-radius: 0 0.9rem 0.9rem 0;
+    border-left: 0;
+  }
+  .sheet--hotel .sheet__media .shot--phone {
+    right: -6vw;
+    width: 12.5vw;
+  }
+  .sheet--hotel .sheet__foot {
+    grid-area: foot;
+    grid-template-columns: 1fr;
+    align-self: start;
+  }
+}

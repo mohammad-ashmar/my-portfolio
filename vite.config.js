@@ -3,6 +3,9 @@ import { resolve } from 'node:path';
 import { defineConfig, loadEnv } from 'vite';
 
 const images = JSON.parse(readFileSync('src/images.json', 'utf8'));
+/** Public pages, for the sitemap. */
+const PAGES = ['/', '/hotel-ease/'];
+const pageUrl = (path) => path.replace(/index\.html$/, '');
 const trim = (url = '') => url.trim().replace(/\/+$/, '');
 
 /** Expands <pic name alt sizes [eager]></pic> into a responsive <picture>. */
@@ -43,10 +46,11 @@ function siteData({ email, site, origin }) {
     },
     transformIndexHtml: {
       order: 'pre',
-      handler: (html) => {
+      handler: (html, { path }) => {
+        const url = site + pageUrl(path);
         const drop = email ? 'no-email' : 'email';
         const canonical = site
-          ? `<link rel="canonical" href="${site}/"><meta property="og:url" content="${site}/">`
+          ? `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">`
           : '';
         return html
           .replace(new RegExp(`<!--${drop}-->[\\s\\S]*?<!--/${drop}-->`, 'g'), '')
@@ -62,7 +66,7 @@ function siteData({ email, site, origin }) {
         robots.push('', `Sitemap: ${site}/sitemap.xml`);
         writeFileSync(
           'dist/sitemap.xml',
-          `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${site}/</loc></url></urlset>\n`,
+          `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${PAGES.map((page) => `<url><loc>${site}${page}</loc></url>`).join('')}</urlset>\n`,
         );
       }
       writeFileSync('dist/robots.txt', robots.join('\n') + '\n');
@@ -111,7 +115,13 @@ export default defineConfig(({ command, mode }) => {
     build: {
       target: 'es2022',
       assetsInlineLimit: 0,
-      rolldownOptions: { input: { main: resolve('index.html'), notFound: resolve('404.html') } },
+      rolldownOptions: {
+        input: {
+          main: resolve('index.html'),
+          hotelEase: resolve('hotel-ease/index.html'),
+          notFound: resolve('404.html'),
+        },
+      },
     },
     plugins: [pictures(), data, inlineCss()],
   };

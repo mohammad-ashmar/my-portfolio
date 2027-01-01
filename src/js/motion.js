@@ -34,7 +34,7 @@ function drift() {
 }
 
 /** Headings: each line slides out from behind its own edge, alternating sides. */
-function headings() {
+export function headings() {
   for (const heading of document.querySelectorAll('[data-lines]')) {
     SplitText.create(heading, {
       type: 'lines',
@@ -107,7 +107,7 @@ function reveal(article) {
 }
 
 /** Phones stand closer to the viewer than the page behind them. */
-function depth() {
+export function depth() {
   for (const el of document.querySelectorAll('[data-depth]')) {
     const y = Number(el.dataset.depth);
     gsap.fromTo(
@@ -181,6 +181,7 @@ function pointer() {
 
   const stops = [...document.querySelectorAll('[data-cover]')].map((cover) => {
     const enter = (e) => {
+      label.textContent = cover.dataset.cover || 'Visit site';
       x(e.clientX, e.clientX);
       y(e.clientY, e.clientY);
       toggle(true);
@@ -202,7 +203,7 @@ function pointer() {
   return () => stops.forEach((stop) => stop());
 }
 
-const MOVES = '(prefers-reduced-motion: no-preference)';
+export const MOVES = '(prefers-reduced-motion: no-preference)';
 
 export async function initMotion() {
   const mm = gsap.matchMedia();
