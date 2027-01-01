@@ -1,12 +1,10 @@
-/* About */
+/* About: starts on the hero's ink, then opens onto paper for what he works with. */
 .about {
-  position: relative;
-  display: grid;
-  gap: 3rem;
-  padding: var(--section) var(--gutter);
   background: var(--paper);
 }
-.about__title,
+.about[lang='ar'] {
+  font-variant-ligatures: none;
+}
 .services > h2 {
   font-size: clamp(2.25rem, 8.4vw, 3.5rem);
   text-wrap: balance;
@@ -15,59 +13,369 @@
   padding-block: 0.06em 0.16em;
   margin-block: -0.06em -0.16em;
 }
+.about__top {
+  --focus: var(--lime);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  padding: clamp(4rem, 9vw, 8rem) var(--gutter) clamp(4rem, 8vw, 7rem);
+  background: var(--ink);
+  color: var(--paper);
+  overflow: clip;
+}
+.about__title {
+  color: var(--lime);
+  font-size: clamp(2.9rem, 13.4vw, 5.5rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.about__title > span,
+.about__line {
+  display: block;
+}
+.about__line {
+  text-wrap: balance;
+}
+.about[lang='ar'] .about__title {
+  font-size: clamp(2.5rem, 11.4vw, 4.8rem);
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+/* The photo runs off the page on the side the text reads toward. */
 .about__photo {
-  width: 78vw;
-  max-width: 26rem;
+  margin-inline-end: calc(var(--gutter) * -1);
 }
 .about__photo img {
-  border-radius: 0.75rem;
+  aspect-ratio: 1 / 1.08;
+  object-fit: cover;
+  object-position: 50% 62%;
+  border-start-start-radius: 0.75rem;
+  border-end-start-radius: 0.75rem;
 }
 .about__text {
   display: grid;
   gap: 1.5rem;
-  max-width: 42rem;
 }
-.about__rules {
+.about__text > p {
+  max-width: 38rem;
+  font-size: 1.125em;
+}
+/* A footnote to the paragraph, quieter than everything around it. */
+.about__study {
+  padding: 0;
+  color: var(--on-ink-soft);
+  font-size: 1rem;
+  line-height: 1.7;
+  list-style: none;
+}
+/* Where a phone is too narrow for one line, it breaks at the dash and the rest is indented. */
+.about__study li {
+  padding-inline-start: 1.25em;
+  text-indent: -1.25em;
+}
+.about__study span {
+  white-space: nowrap;
+}
+@media (max-width: 22rem) {
+  .about__study {
+    font-size: 0.9rem;
+  }
+}
+
+/* Three ways of working, one band: it starts on the dark and each slanted seam, cut at the
+   hero's angle, brings more light until it runs into the paper below. */
+.ways {
+  --slant: 3.5rem;
+  display: grid;
+  padding: 0;
+  list-style: none;
+  background: var(--ink);
+  overflow: clip;
+}
+.ways > li {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: 3rem var(--gutter) calc(var(--slant) + 2.5rem);
+  background: var(--ink);
+  color: var(--paper);
+}
+.ways > li + li {
+  margin-top: calc(var(--slant) * -1);
+  padding-top: calc(var(--slant) + 2.5rem);
+  clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%);
+  background: var(--lime);
+  color: var(--ink);
+}
+.ways > li:last-child {
+  padding-bottom: 0;
+  background: var(--paper);
+}
+.ways__verb {
+  display: flex;
+  align-items: start;
+  gap: 0.14em;
+  font-family: var(--display);
+  font-size: clamp(3.5rem, 18.5vw, 9rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.ways__n {
+  order: 2;
+  padding-top: 0.35em;
+  font-size: 0.24em;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.ways > li:first-child .ways__verb {
+  color: var(--lime);
+}
+.ways__text {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  max-width: 30rem;
+}
+.ways h3 {
+  font-size: clamp(1.5rem, 6.2vw, 2rem);
+  line-height: 1.15;
+}
+.ways__keys {
+  margin-top: 0.5rem;
+  padding-top: 0.9rem;
+  border-top: 2px solid currentColor;
+  font-weight: 600;
+  text-wrap: balance;
+}
+.about[lang='ar'] .ways__verb {
+  font-size: clamp(3.5rem, 18vw, 7.6rem);
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .ways > li {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2rem;
+  }
+  .ways__verb {
+    font-size: 11.5vw;
+  }
+  .about[lang='ar'] .ways__verb {
+    font-size: 11vw;
+  }
+}
+
+.about__more {
+  position: relative;
+  display: grid;
+  /* Overlaps by a pixel, so no dark hairline shows under the last part of the band. */
+  margin-top: -1px;
+  background: var(--paper);
+  gap: clamp(3rem, 6vw, 5.5rem);
+  padding: clamp(4rem, 8vw, 7rem) var(--gutter) 0;
+}
+/* Two sides of one line, with the knob in the middle. */
+.sides {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+.sides__name {
+  font-size: clamp(1.75rem, 7.4vw, 2.5rem);
+}
+.sides__name--back {
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--ink);
+}
+.sides__axis {
+  display: none;
+}
+.sides ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
+  gap: 1.25rem 1rem;
+}
+.about[dir='rtl'] .sides ul {
+  direction: rtl;
+}
+.sides li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.sides img {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: contain;
+}
+.sides__both {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--ink);
+}
+.sides__both h3 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+.about[lang='ar'] :is(h3, dt) {
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.rules {
   display: grid;
   gap: 2rem;
-  margin-top: 1.5rem;
 }
-.about__rules dt {
+.rules dt {
   margin-bottom: 0.5rem;
   font-size: 1.375rem;
   letter-spacing: -0.02em;
 }
-.about__rules dd {
+.rules dd {
+  max-width: 34rem;
   color: var(--ink-soft);
 }
+@media (min-width: 48rem) {
+  .rules {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  }
+}
 @media (min-width: 60rem) {
-  .about {
-    grid-template-columns: 4fr 7fr;
-    gap: 6vw 8vw;
+  .about__top {
+    grid-template-columns: 7fr 5fr;
+    grid-template-rows: auto 1fr;
+    gap: 3.5rem 5vw;
   }
   .about__title {
-    grid-column: 1 / -1;
-    max-width: 23ch;
-    font-size: clamp(3.5rem, 6.4vw, 7.5rem);
+    font-size: clamp(5rem, 8.2vw, 10.5rem);
+  }
+  .about[lang='ar'] .about__title {
+    font-size: clamp(4.2rem, 6.9vw, 8.8rem);
   }
   .about__photo {
-    width: auto;
-    max-width: none;
+    grid-area: 1 / 2 / span 2;
+  }
+  .about__photo img {
+    height: 100%;
+    aspect-ratio: 4 / 5;
   }
   .about__text {
     align-content: end;
-    font-size: 1.15em;
+    gap: 1.5rem;
   }
-  .about__rules {
-    grid-template-columns: repeat(3, 1fr);
-    margin-top: 3rem;
-    font-size: 1.0625rem;
+  .ways {
+    --slant: 7vw;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.07fr) minmax(0, 0.93fr);
   }
-  .about__text {
-    max-width: none;
+  .ways > li,
+  .ways > li + li {
+    gap: 1.5rem;
+    padding-block: 3.5rem 4rem;
+  }
+  .ways > li {
+    padding-inline: var(--gutter) calc(var(--slant) + 1rem);
+  }
+  .ways > li + li {
+    margin: 0;
+    margin-inline-start: calc(var(--slant) * -1);
+    padding-inline-start: calc(var(--slant) + 1.5vw);
+    clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .about[dir='rtl'] .ways > li + li {
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+  }
+  .ways > li:last-child {
+    padding-inline-end: var(--gutter);
   }
   .about__text > p {
-    max-width: 38rem;
+    max-width: 32em;
+    font-size: clamp(1.25rem, 1.65vw, 2rem);
+    line-height: 1.5;
+  }
+  .ways__verb {
+    font-size: clamp(3.25rem, 5.9vw, 8.5rem);
+  }
+  .about[lang='ar'] .ways__verb {
+    font-size: clamp(3.5rem, 6vw, 8rem);
+  }
+  .ways h3 {
+    font-size: clamp(1.5rem, 1.9vw, 2.25rem);
+  }
+
+  .sides {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 'front back' 'axis axis' 'see run' 'both both';
+    gap: 2rem 8vw;
+  }
+  .sides__name {
+    grid-area: front;
+    font-size: clamp(2.25rem, 3.6vw, 4.25rem);
+  }
+  .sides__name--back {
+    grid-area: back;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .sides__axis {
+    grid-area: axis;
+    position: relative;
+    display: block;
+    height: 1.75rem;
+  }
+  .sides__axis::before {
+    content: '';
+    position: absolute;
+    inset: calc(50% - 1px) 0 auto;
+    height: 2px;
+    background: var(--ink);
+  }
+  .sides__knob {
+    position: absolute;
+    left: calc(50% - 0.875rem);
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .sides ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
+    gap: 1.75rem 1.25rem;
+  }
+  @media (min-width: 80rem) {
+    .sides ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .sides img {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+  .sides__both {
+    grid-area: both;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: 3rem;
+    margin-top: 1rem;
+    padding-top: 1.75rem;
+  }
+  .sides__both ul {
+    grid-template-columns: auto auto;
+    gap: 2.5rem;
+  }
+  .rules {
+    font-size: 1.0625rem;
   }
 }
 

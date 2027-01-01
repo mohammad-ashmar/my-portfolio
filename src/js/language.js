@@ -1,8 +1,6 @@
-import { Flip } from 'gsap/Flip';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { rearrange } from './filter.js';
 import { gsap, reduced } from './gsap.js';
-
-gsap.registerPlugin(Flip);
 
 /** Every axis is two buttons plus a line: tap it to switch ends, or drag toward one. */
 function bindAxis(axis, onChange) {
@@ -35,41 +33,62 @@ function bindAxis(axis, onChange) {
   return set;
 }
 
-/* Hero: the whole composition turns around. */
+/*
+ * Hero: the seam sweeps across while one language leaves ahead of it and the other follows it in.
+ * Every line exists twice, once per side of the seam, and both copies move as one. About follows along.
+ */
 
-function initHero(hero, onTurn) {
-  const lines = [...hero.querySelectorAll('.ln__in')];
-  const copy = [...hero.querySelectorAll('[data-swap]')];
-  const portrait = hero.querySelector('[data-portrait]');
-  const texts = [...lines, ...copy];
-  for (const el of texts) el.dataset.en = el.textContent;
-
-  const apply = (lang) => {
-    hero.lang = lang;
-    hero.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    for (const el of texts) el.textContent = el.dataset[lang];
+function initHero(hero, about, onTurn) {
+  const copy = hero.querySelectorAll('.hero__foot [data-swap]');
+  const aboutWords = about.querySelectorAll('.about__line, .about__text, .ways__verb, .ways__text, .sides, .rules');
+  const tongues = [...hero.querySelectorAll('[data-tongue]')];
+  const turnTo = (root, lang) => {
+    root.lang = lang;
+    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
   };
+  const hide = (lang) => {
+    for (const el of tongues) el.toggleAttribute('aria-hidden', false);
+    tongues.find((el) => el.dataset.tongue !== lang).setAttribute('aria-hidden', 'true');
+  };
+  hide('en');
 
   let turn;
   bindAxis(hero.querySelector('[data-axis]'), (lang) => {
     onTurn(lang);
     turn?.progress(1);
-    if (reduced.matches) return apply(lang);
+    hide(lang);
+    const words = () => {
+      translate(hero, lang);
+      turnTo(about, lang);
+      translate(about, lang);
+      ScrollTrigger.refresh();
+    };
+    if (reduced.matches) {
+      turnTo(hero, lang);
+      return words();
+    }
 
     const side = lang === 'ar' ? 1 : -1; // Arabic arrives from the right.
-    const width = hero.offsetWidth;
+    const lines = (of) => hero.querySelectorAll(`.tongue--${of} .ln__in`);
+    const names = (of) => hero.querySelectorAll(`.tongue--${of} .hero__who`);
+    const old = lang === 'ar' ? 'en' : 'ar';
+    const second = (i) => (i % 2) * 0.07; // Same delay in both copies.
+    const fading = [...copy, ...aboutWords];
     turn = gsap
       .timeline()
-      .to(lines, { x: -side * width, duration: 0.45, ease: 'power3.in', stagger: 0.04 })
-      .to(copy, { autoAlpha: 0, duration: 0.25 }, 0)
-      .add(() => {
-        const state = Flip.getState(portrait);
-        apply(lang);
-        Flip.from(state, { duration: 1, ease: 'turn' });
-        gsap.set(lines, { x: side * width });
-      })
-      .to(lines, { x: 0, duration: 1, stagger: 0.08 }, '+=0.05')
-      .to(copy, { autoAlpha: 1, duration: 0.4, ease: 'none' }, '<0.35');
+      .to(fading, { autoAlpha: 0, duration: 0.25, ease: 'none' })
+      .fromTo(lines(old), { x: 0 }, { x: -side * innerWidth, duration: 1, ease: 'turn', stagger: second }, 0)
+      .fromTo(
+        lines(lang),
+        { x: side * innerWidth },
+        { x: 0, duration: 1, ease: 'turn', stagger: second, clearProps: 'transform' },
+        0.03,
+      )
+      .fromTo(names(old), { opacity: 1 }, { opacity: 0, duration: 0.3 }, 0)
+      .fromTo(names(lang), { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.5)
+      .add(words, 0.3)
+      .to(fading, { autoAlpha: 1, duration: 0.4, ease: 'none', clearProps: 'opacity,visibility' }, 0.55);
+    turnTo(hero, lang);
   });
 }
 
@@ -220,5 +239,5 @@ function initWork(work) {
 
 export function initLanguage() {
   const turnWork = initWork(document.querySelector('[data-work]'));
-  initHero(document.querySelector('[data-hero]'), turnWork);
+  initHero(document.querySelector('[data-hero]'), document.querySelector('[data-about]'), turnWork);
 }

@@ -129,17 +129,41 @@ function photo() {
     .timeline({ scrollTrigger: { trigger: figure, start: 'top 78%', once: true } })
     .fromTo(
       figure,
-      { clipPath: 'inset(0% 100% 0% 0%)' },
-      { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'turn' },
+      { clipPath: 'inset(0% 0% 0% 100%)' },
+      { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'turn', clearProps: 'clipPath' },
     )
     .from(figure.querySelector('img'), { scale: 1.12, duration: 1.6 }, 0);
 }
 
-/** Skills: each row's marks are drawn along the reading axis, like its rule. */
-function skills() {
-  for (const row of document.querySelectorAll('.skills dl > div')) {
+/** Three ways: each part slides out from behind the one before it, like a door. */
+function ways() {
+  const parts = [...document.querySelectorAll('[data-ways] > li')];
+  const wide = matchMedia('(min-width: 60rem)').matches;
+  parts.slice(1).forEach((part, i) => {
+    gsap.from(part, {
+      xPercent: () => (part.closest('[dir]').dir === 'rtl' ? -101 : 101),
+      duration: 1.2,
+      delay: wide ? i * 0.14 : 0,
+      ease: 'turn',
+      clearProps: 'transform',
+      scrollTrigger: { trigger: wide ? part.parentElement : parts[i], start: wide ? 'top 70%' : 'bottom 85%', once: true },
+    });
+  });
+}
+
+/** Two sides: the knob travels to the middle, and the marks are drawn outward from it. */
+function sides() {
+  const root = document.querySelector('[data-sides]');
+  const lists = root.querySelectorAll('ul');
+  gsap.from(root.querySelector('.sides__knob'), {
+    x: () => (root.closest('[dir]').dir === 'rtl' ? 0.5 : -0.5) * root.offsetWidth,
+    duration: 1.1,
+    ease: 'turn',
+    scrollTrigger: { trigger: root, start: 'top 75%', once: true },
+  });
+  for (const list of lists) {
     gsap.fromTo(
-      row.querySelectorAll('img'),
+      list.querySelectorAll('img'),
       { clipPath: 'inset(0% 100% 0% 0%)' },
       {
         clipPath: 'inset(0% 0% 0% 0%)',
@@ -147,7 +171,7 @@ function skills() {
         ease: 'turn',
         stagger: 0.05,
         clearProps: 'clipPath',
-        scrollTrigger: { trigger: row, start: 'top 85%', once: true },
+        scrollTrigger: { trigger: list, start: 'top 85%', once: true },
       },
     );
   }
@@ -216,7 +240,8 @@ export async function initMotion() {
     ...[...document.querySelectorAll('.work article')].map((el) => [MOVES, () => reveal(el)]),
     [MOVES, headings],
     [MOVES, photo],
-    [MOVES, skills],
+    [MOVES, ways],
+    [MOVES, sides],
     [MOVES, path],
     [`${MOVES} and (min-width: 60rem)`, depth],
     [`${MOVES} and (hover: hover) and (pointer: fine)`, pointer],

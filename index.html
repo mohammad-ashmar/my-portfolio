@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mohammad Mahdi Ashmar | Web developer in Lebanon, founder of M.ASH</title>
-  <meta name="description" content="Mohammad Mahdi Ashmar designs and builds fast, distinctive websites for restaurants, cafés and clinics, in English, Arabic and French. See seven selected projects.">
+  <meta name="description" content="Mohammad Mahdi Ashmar is a web developer in Lebanon who builds both sides: what people see and the system behind it, in English and Arabic. See seven selected projects.">
   <meta name="theme-color" content="#BEF84A">
   <meta name="author" content="Mohammad Mahdi Ashmar">
   <!--canonical-->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Mohammad Mahdi Ashmar">
-  <meta property="og:title" content="Mohammad Mahdi Ashmar | Websites that read both ways">
-  <meta property="og:description" content="Web developer in South Lebanon and founder of M.ASH. Websites for restaurants, cafés and clinics, in English, Arabic and French.">
+  <meta property="og:title" content="Mohammad Mahdi Ashmar | I build both sides">
+  <meta property="og:description" content="Web developer in Lebanon. The part people see and the system behind it, in English and Arabic.">
   <meta property="og:image" content="%ORIGIN%/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Websites that read both ways. Mohammad Mahdi Ashmar, web developer.">
+  <meta property="og:image:alt" content="I build both sides. Mohammad Mahdi Ashmar, web developer.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -23,14 +23,7 @@
   <link rel="preload" href="/src/fonts/hanken-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     // Motion and language switching are enhancements: without them the page is complete.
-    (function (d) {
-      d.classList.add('js');
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        d.classList.add('intro');
-        // Never leave the headline hidden if the main script fails to arrive.
-        setTimeout(function () { d.classList.remove('intro'); }, 4000);
-      }
-    })(document.documentElement);
+    document.documentElement.classList.add('js');
   </script>
   <link rel="stylesheet" href="/src/css/main.css">
   <script type="application/ld+json">
@@ -52,8 +45,8 @@
   <header class="top" data-top>
     <a class="top__name" href="#home" translate="no">Mohammad Mahdi Ashmar</a>
     <nav class="top__nav" aria-label="Main">
-      <a href="#work">Work</a>
       <a href="#about">About</a>
+      <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
@@ -64,8 +57,8 @@
   <dialog class="menu" aria-label="Menu" data-menu>
     <button class="menu__close" type="button" data-menu-close>Close</button>
     <nav class="menu__nav" aria-label="Mobile">
-      <a href="#work"><span>Work</span></a>
       <a href="#about"><span>About</span></a>
+      <a href="#work"><span>Work</span></a>
       <a href="#services"><span>Services</span></a>
       <a href="#experience"><span>Experience</span></a>
       <a href="#contact"><span>Contact</span></a>
@@ -75,30 +68,133 @@
 
   <main id="main" tabindex="-1">
 
-    <section class="hero" id="home" aria-labelledby="hero-title" data-hero>
-      <div class="hero__stage">
-        <h1 class="hero__title" id="hero-title">
-          <span class="ln"><span class="ln__in" data-ar="مواقع">Websites</span></span>
-          <span class="ln"><span class="ln__in" data-ar="تُقرأ في">that read</span></span>
-          <span class="ln"><span class="ln__in" data-ar="الاتجاهين.">both ways.</span></span>
+    <section class="hero" id="home" lang="en" dir="ltr" aria-labelledby="hero-title" data-hero>
+      <div class="hero__scene">
+        <h1 class="hero__side" id="hero-title">
+          <span class="tongue tongue--en" lang="en" dir="ltr" data-tongue="en">
+            <span class="hero__who"><strong>Mohammad Mahdi Ashmar</strong> <span>Web developer</span></span>
+            <span class="ln"><span class="ln__in"><span>I build</span></span></span>
+            <span class="ln"><span class="ln__in"><span>both</span> <span>sides.</span></span></span>
+          </span>
+          <span class="tongue tongue--ar" lang="ar" dir="rtl" data-tongue="ar">
+            <span class="hero__who"><strong>محمد مهدي أشمر</strong> <span>مطوّر ويب</span></span>
+            <span class="ln"><span class="ln__in"><span>أبني</span> <span>الواجهة</span></span></span>
+            <span class="ln"><span class="ln__in"><span>وما</span> <span>وراءها.</span></span></span>
+          </span>
         </h1>
-        <div class="hero__portrait" data-portrait>
-          <pic name="portrait-color" alt="Mohammad Mahdi Ashmar in a yellow and black padded jacket, looking at the camera" sizes="(min-width: 960px) 38vw, 62vw" eager></pic>
+        <!-- The same words again, for the ink side of the seam. -->
+        <div class="hero__side hero__side--ink" aria-hidden="true">
+          <span class="tongue tongue--en" lang="en" dir="ltr">
+            <span class="hero__who"><strong>Mohammad Mahdi Ashmar</strong> <span>Web developer</span></span>
+            <span class="ln"><span class="ln__in"><span>I build</span></span></span>
+            <span class="ln"><span class="ln__in"><span>both</span> <span>sides.</span></span></span>
+          </span>
+          <span class="tongue tongue--ar" lang="ar" dir="rtl">
+            <span class="hero__who"><strong>محمد مهدي أشمر</strong> <span>مطوّر ويب</span></span>
+            <span class="ln"><span class="ln__in"><span>أبني</span> <span>الواجهة</span></span></span>
+            <span class="ln"><span class="ln__in"><span>وما</span> <span>وراءها.</span></span></span>
+          </span>
         </div>
       </div>
 
-      <div class="axis axis--hero" role="group" aria-label="Introduction language" dir="ltr" data-axis>
-        <button type="button" aria-pressed="true" data-lang="en">English</button>
+      <div class="axis axis--hero" role="group" aria-label="Introduction language" data-ar-label="لغة المقدّمة" dir="ltr" data-axis>
+        <button type="button" aria-pressed="true" data-lang="en" lang="en">English</button>
         <span class="axis__line" aria-hidden="true"><span class="axis__travel"><span class="axis__knob"></span></span></span>
         <button type="button" aria-pressed="false" data-lang="ar" lang="ar">العربية</button>
       </div>
 
       <div class="hero__foot">
-        <p class="hero__intro" data-swap data-ar="أنا محمد مهدي أشمر، مطوّر ويب من جنوب لبنان ومؤسّس M.ASH. أصمّم وأبني مواقع للمطاعم والمقاهي والعيادات، بالعربية والإنكليزية والفرنسية.">I’m Mohammad Mahdi Ashmar, a web developer from South Lebanon and the founder of M.ASH. I design and build websites for restaurants, cafés and clinics, in English, Arabic and French.</p>
+        <p class="hero__intro" data-swap data-ar="ما يراه الزائر، والنظام الذي يعمل خلفه. أعمل من لبنان بالعربية والإنكليزية.">The part people see and the system behind it. Based in Lebanon, working in English and Arabic.</p>
         <div class="hero__cta">
-          <a class="btn btn--solid" href="#contact"><span data-swap data-ar="ابدأ مشروعك">Start a project</span></a>
-          <a class="btn" href="#work"><span data-swap data-ar="شاهد أعمالي">See the work</span></a>
+          <a class="btn btn--accent" href="#work"><span data-swap data-ar="شاهد أعمالي">See the work</span></a>
+          <a class="btn" href="#contact"><span data-swap data-ar="ابدأ مشروعك">Start a project</span></a>
         </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" lang="en" dir="ltr" aria-labelledby="about-title" data-about>
+      <div class="about__top">
+        <h2 id="about-title" class="about__title">
+          <span data-drift="-1"><span class="about__line" data-swap data-ar="شخص واحد،">One person,</span></span>
+          <span data-drift="-1.6"><span class="about__line" data-swap data-ar="من الفكرة إلى الإطلاق.">from idea to launch.</span></span>
+        </h2>
+        <figure class="about__photo" data-wipe>
+          <pic name="about-hills" alt="Mohammad Mahdi Ashmar in a black jacket, looking out over green hills under a clear evening sky" alt-ar="محمد مهدي أشمر بسترة سوداء، ينظر إلى تلال خضراء تحت سماء مسائية صافية" sizes="(min-width: 960px) 40vw, 88vw"></pic>
+        </figure>
+        <div class="about__text">
+          <p data-swap data-ar="أنا طالب علوم حاسوب في السنة الثانية، وأتعلّم من خلال بناء مشاريع حقيقية من البداية إلى النهاية. من قرارات التصميم الأولى حتى التنفيذ النهائي، أتولى الجوانب الإبداعية والتقنية للمشروع.">I’m a second-year Computer Science student, and I learn by building real projects from start to finish. From the first design decisions to the final implementation, I handle both the creative and technical sides of a project.</p>
+          <ul class="about__study" aria-label="Education" data-ar-label="التعليم">
+            <li><span data-swap data-ar="علوم الحاسوب">Computer Science</span> — <span data-swap data-ar="الجامعة اللبنانية">Lebanese University</span></li>
+            <li><span data-swap data-ar="التطوير المتكامل">Full-Stack Development</span> — <span data-swap data-ar="معسكر SALC">SALC Bootcamp</span></li>
+            <li><span data-swap data-ar="التميّز في هندسة البرمجيات (SE²)">Software Engineering Excellence (SE²)</span> —&nbsp;<span data-swap data-ar="البرنامج المسرّع">Accelerator Program</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <ol class="ways" data-ways>
+        <li>
+          <p class="ways__verb"><span class="ways__n">01</span> <span data-swap data-ar="أفكّر">Think</span></p>
+          <div class="ways__text">
+            <h3 data-swap data-ar="أفهم المشكلة.">Understand the problem.</h3>
+            <p data-swap data-ar="أفهم فكرة المشروع واحتياجات المستخدم، وأبحث عن الحل المناسب.">I understand the project’s idea and user needs, then work towards the right solution.</p>
+            <p class="ways__keys" data-swap data-ar="حل&nbsp;المشكلات&nbsp;· التخطيط&nbsp;· احتياجات&nbsp;المستخدم">Problem-solving&nbsp;· Planning&nbsp;· User&nbsp;needs</p>
+          </div>
+        </li>
+        <li>
+          <p class="ways__verb"><span class="ways__n">02</span> <span data-swap data-ar="أصمّم">Design</span></p>
+          <div class="ways__text">
+            <h3 data-swap data-ar="أصنع التجربة.">Shape the experience.</h3>
+            <p data-swap data-ar="أهتم بالتفاصيل البصرية، وسهولة الاستخدام، والتجربة التي يعيشها المستخدم.">I focus on visual details, usability, and creating a meaningful user experience.</p>
+            <p class="ways__keys" data-swap data-ar="UI/UX&nbsp;· التصميم&nbsp;البصري&nbsp;· التفاعل">UI/UX&nbsp;· Visual&nbsp;design&nbsp;· Interaction</p>
+          </div>
+        </li>
+        <li>
+          <p class="ways__verb"><span class="ways__n">03</span> <span data-swap data-ar="أنفّذ">Build</span></p>
+          <div class="ways__text">
+            <h3 data-swap data-ar="أحوّل الفكرة إلى واقع.">Bring it to life.</h3>
+            <p data-swap data-ar="أبني الواجهات والأنظمة الخلفية، وأحوّل التصميم إلى مشروع يعمل.">I build the frontend and backend, turning the design into a working product.</p>
+            <p class="ways__keys" data-swap data-ar="الواجهات&nbsp;· الأنظمة&nbsp;الخلفية&nbsp;· تطوير&nbsp;متكامل">Frontend&nbsp;· Backend&nbsp;· Full-stack</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="about__more">
+        <div class="sides" data-sides>
+          <h3 class="sides__name sides__name--front" data-swap data-ar="ما يراه الناس">What people see</h3>
+          <div class="sides__axis" aria-hidden="true"><span class="sides__knob"></span></div>
+          <ul lang="en" dir="ltr">
+            <li><img src="/icons/html.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">HTML</span></li>
+            <li><img src="/icons/css.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">CSS</span></li>
+            <li><img src="/icons/javascript.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">JavaScript</span></li>
+            <li><img src="/icons/typescript.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">TypeScript</span></li>
+            <li><img src="/icons/react.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">React</span></li>
+            <li><img src="/icons/astro.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">Astro</span></li>
+            <li><img src="/icons/tailwind.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">Tailwind CSS</span></li>
+            <li><img src="/icons/gsap.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">GSAP</span></li>
+            <li><img src="/icons/motion.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">Motion</span></li>
+          </ul>
+          <h3 class="sides__name sides__name--back" data-swap data-ar="ما يعمل خلفه">What runs behind it</h3>
+          <ul lang="en" dir="ltr">
+            <li><img src="/icons/node.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">Node.js</span></li>
+            <li><img src="/icons/express.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">Express.js</span></li>
+            <li><img src="/icons/mysql.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">MySQL</span></li>
+            <li><img src="/icons/mongodb.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">MongoDB</span></li>
+            <li><img src="/icons/prisma.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">Prisma</span></li>
+          </ul>
+          <div class="sides__both">
+            <h3 data-swap data-ar="على الجانبين">Across both</h3>
+            <ul lang="en" dir="ltr">
+            <li><img src="/icons/git.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">Git</span></li>
+            <li><img src="/icons/github.svg" alt="" width="44" height="44" loading="lazy"><span translate="no">GitHub</span></li>
+          </ul>
+          </div>
+        </div>
+
+        <dl class="rules">
+          <div><dt data-swap data-ar="البداية من المكان">Start with the place</dt><dd data-swap data-ar="الألوان والخطوط والتخطيط تأتي من المكان نفسه. لا ينبغي أن يتشابه موقعا AL KHAL وDERMA Beauty، وهما فعلاً لا يتشابهان.">Colors, type and layout come from the business itself. AL KHAL and DERMA Beauty shouldn’t look related, and they don’t.</dd></div>
+          <div><dt data-swap data-ar="العربية لغة أولى">Treat Arabic as a first language</dt><dd data-swap data-ar="للكتابة من اليمين إلى اليسار تنضيدها الخاص وتخطيطها الخاص، لا نسخة معكوسة.">Right-to-left gets its own typesetting and its own layout, never a flipped copy.</dd></div>
+          <div><dt data-swap data-ar="إتقان ما لا يراه أحد">Finish the parts nobody sees</dt><dd data-swap data-ar="سرعة التحميل والتباين واستخدام لوحة المفاتيح والبيانات الوصفية جزء من العمل. وهذا الموقع يخضع للقواعد نفسها.">Loading speed, contrast, keyboard access and metadata are part of the job. This site is held to the same rules.</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -347,78 +443,6 @@
       </div>
     </section>
 
-    <section class="about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title" class="about__title" data-lines>I build for places people walk into: a restaurant, a café, a clinic.</h2>
-      <figure class="about__photo" data-wipe>
-        <pic name="about" alt="Mohammad Mahdi Ashmar outdoors at dusk, with hazy hills behind" sizes="(min-width: 960px) 34vw, 78vw"></pic>
-      </figure>
-      <div class="about__text">
-        <p>I’m a Computer Science student and the founder of M.ASH, the studio I run for client websites. I like turning an idea into something a business can actually use, and I get better by building real projects from start to finish.</p>
-        <p>Design and code stay in the same hands, so what you approve is what gets built.</p>
-        <dl class="about__rules">
-          <div><dt>Start with the place</dt><dd>Colors, type and layout come from the business itself. AL KHAL and DERMA Beauty shouldn’t look related, and they don’t.</dd></div>
-          <div><dt>Treat Arabic as a first language</dt><dd>Right-to-left gets its own typesetting and its own layout, never a flipped copy.</dd></div>
-          <div><dt>Finish the parts nobody sees</dt><dd>Loading speed, contrast, keyboard access and metadata are part of the job. This site is held to the same rules.</dd></div>
-        </dl>
-      </div>
-      <div class="skills">
-        <h3>What I work with</h3>
-        <dl>
-          <div>
-            <dt>Interface</dt>
-            <dd>
-              <ul>
-                <li><img src="/icons/html.svg" alt="" width="44" height="44" loading="lazy"><span>HTML</span></li>
-                <li><img src="/icons/css.svg" alt="" width="44" height="44" loading="lazy"><span>CSS</span></li>
-                <li><img src="/icons/javascript.svg" alt="" width="44" height="44" loading="lazy"><span>JavaScript</span></li>
-                <li><img src="/icons/typescript.svg" alt="" width="44" height="44" loading="lazy"><span>TypeScript</span></li>
-                <li><img src="/icons/react.svg" alt="" width="44" height="44" loading="lazy"><span>React</span></li>
-                <li><img src="/icons/astro.svg" alt="" width="44" height="44" loading="lazy"><span>Astro</span></li>
-                <li><img src="/icons/tailwind.svg" alt="" width="44" height="44" loading="lazy"><span>Tailwind CSS</span></li>
-              </ul>
-            </dd>
-          </div>
-          <div>
-            <dt>Motion</dt>
-            <dd>
-              <ul>
-                <li><img src="/icons/gsap.svg" alt="" width="44" height="44" loading="lazy"><span>GSAP</span></li>
-                <li><img src="/icons/motion.svg" alt="" width="44" height="44" loading="lazy"><span>Motion</span></li>
-              </ul>
-            </dd>
-          </div>
-          <div>
-            <dt>Server</dt>
-            <dd>
-              <ul>
-                <li><img src="/icons/node.svg" alt="" width="44" height="44" loading="lazy"><span>Node.js</span></li>
-                <li><img src="/icons/express.svg" alt="" width="44" height="44" loading="lazy"><span>Express.js</span></li>
-              </ul>
-            </dd>
-          </div>
-          <div>
-            <dt>Data</dt>
-            <dd>
-              <ul>
-                <li><img src="/icons/mysql.svg" alt="" width="44" height="44" loading="lazy"><span>MySQL</span></li>
-                <li><img src="/icons/mongodb.svg" alt="" width="44" height="44" loading="lazy"><span>MongoDB</span></li>
-                <li><img src="/icons/prisma.svg" alt="" width="44" height="44" loading="lazy"><span>Prisma</span></li>
-              </ul>
-            </dd>
-          </div>
-          <div>
-            <dt>Version Control &amp; Collaboration</dt>
-            <dd>
-              <ul>
-                <li><img src="/icons/git.svg" alt="" width="44" height="44" loading="lazy"><span>Git</span></li>
-                <li><img src="/icons/github.svg" alt="" width="44" height="44" loading="lazy"><span>GitHub</span></li>
-              </ul>
-            </dd>
-          </div>
-        </dl>
-      </div>
-    </section>
-
     <section class="services" id="services" aria-labelledby="services-title">
       <h2 id="services-title" data-lines>What I can build for you</h2>
       <div class="services__list">
@@ -588,8 +612,8 @@
     <p class="foot__name" translate="no">Mohammad Mahdi Ashmar</p>
     <p>Founder and web developer, M.ASH. South Lebanon.</p>
     <nav aria-label="Footer">
-      <a href="#work">Work</a>
       <a href="#about">About</a>
+      <a href="#work">Work</a>
       <a href="#services">Services</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
